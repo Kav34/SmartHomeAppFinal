@@ -1,16 +1,15 @@
 # Project Log
 
-Please regularly update this file to record your project progress. You should be updating the project log _at least_ once a fortnight.
 
-## Week 1 [w/c ...]
+## Week 1 [w/c 05/01/2026]
 
-- detail your actions here
-- you can include details of commits if necessary
-- alternatively, details of any reading you have completed in support of your project
+- Finished Setup of Raspberry Pi and set up ssh connection with laptop
+- Fixed errors with connections and created initial files 
 
-## Week 2 [w/c ...]
--
--
--
+## Week 2 [w/c 12/01/2026]
+
+- Updated git with all my updates 
+- Which included python code where if motion was detected from the sensor it will send an email which is currently in testing
+- Also code was added to detect motion from a gpio pin / sensor. This is trial code as i setup the web interface and code together for interview
 
 
