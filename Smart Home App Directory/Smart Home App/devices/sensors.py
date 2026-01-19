@@ -9,23 +9,23 @@ GPIO.setup(PIR_PIN, GPIO.IN)
 def send_email( alerttext):
 
     fromaddr = 'smarthomepi234@gmail.com'  # from address 
-    toaddr = 'email@email.com'  # to address
-    email_pass = 'fillerpassword'  # password
-    elogin = 'emaillogin'  # login ID 
+    toaddr = 'smartuserpi234@outlook.com'  # to address
+    email_pass = 'eysy mwhr mdsj vyzx'  # password
+    elogin = 'smarthomepi234'  # login ID 
 
     try:
         server = smtplib.SMTP_SSL('smtp.gmail.com', 465)
-        server.login(elogin, email_pass)
+        server.login(fromaddr, email_pass)
         server.sendmail(fromaddr, toaddr, alerttext)
         server.close()
         print("email sent successfully")
-    except:
-        print("Your email was not sent")
+    except Exception as e:
+        print("Email failed:", e)
 
 
 def MOTION(PIR_PIN):
     print("Motion Detected!")
-    send_email("Motion in Dining Room")
+    send_email("Motion in Bed Room")
 
 print("PIR Module Test (CTRL+C to exit)")
 time.sleep(2)
