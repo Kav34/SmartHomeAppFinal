@@ -12,4 +12,13 @@
 - Which included python code where if motion was detected from the sensor it will send an email which is currently in testing
 - Also code was added to detect motion from a gpio pin / sensor. This is trial code as i setup the web interface and code together for interview
 
+## Week 3 [w/c 19/01/2026]
 
+- Fixed error: Fixed the error where emails weren't sending due to gmail security of third party apps accessing emails by using an app password rather than a manual login.
+- A manual login is being used for now to test the code and get the main part working.
+- Added emails that send and recieve emails that motion has been detected.
+- This only worked when i ran the code in the terminal, so i created a service which allows the program to run when the pi is rebooted. 
+- This allows the program to send emails without having me run the program everytime.
+- However, i need to finish off the web and also implement a timer so that the users inbox doesnt get filled with emails.
+
+## Week 4 [w/c 26/01/2026]
