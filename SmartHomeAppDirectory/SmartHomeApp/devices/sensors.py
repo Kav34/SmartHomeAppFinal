@@ -6,6 +6,9 @@ GPIO.setmode(GPIO.BCM)
 PIR_PIN = 21
 GPIO.setup(PIR_PIN, GPIO.IN)
 
+last_email_time = 0
+email_cooldown = 150
+
 def send_email( alerttext):
 
     fromaddr = 'smarthomepi234@gmail.com'  # from address 
@@ -24,8 +27,15 @@ def send_email( alerttext):
 
 
 def MOTION(PIR_PIN):
-    print("Motion Detected!")
-    send_email("Motion in Bed Room")
+    global last_email_time
+    current_time = time.time()
+    
+    if current_time - last_email_time >= email_cooldown:
+        print("Motion Detected.")
+        send_email("Motion in Bed Room!")
+        last_email_time = current_time
+    else:
+        print("Motion detected (email cooldown)")
 
 print("PIR Module Test (CTRL+C to exit)")
 time.sleep(2)

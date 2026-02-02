@@ -22,3 +22,9 @@
 - However, i need to finish off the web and also implement a timer so that the users inbox doesnt get filled with emails.
 
 ## Week 4 [w/c 26/01/2026]
+
+- Still developing the webpage to display the camera feed and also fixing issues with kasa plug connectivity
+- I managed to implement a timer into my sensor code so that it doesnt spam the users inbox with emails
+- Was very ill this week so not much completed as i wanted so running a tiny bit behind but i managed to develop the webpage and finish the camera feature when motion is detected.
+- However i still need to work on the way the camera captures when motion is detected as its not 100% the right way so will fix more next week.
+- Next week ill also focus on the read me and clean up the project log to log my activity much better.
