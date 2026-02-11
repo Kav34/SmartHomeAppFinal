@@ -27,4 +27,13 @@
 - I managed to implement a timer into my sensor code so that it doesnt spam the users inbox with emails
 - Was very ill this week so not much completed as i wanted so running a tiny bit behind but i managed to develop the webpage and finish the camera feature when motion is detected.
 - However i still need to work on the way the camera captures when motion is detected as its not 100% the right way so will fix more next week.
-- Next week ill also focus on the read me and clean up the project log to log my activity much better.
+- Next week i will also focus on the read me and clean up the project log to log my activity much better.
+
+## Week 5 [w/c 02/02/2026]
+
+- Im still very ill this week which meant i couldnt do as much as i wanted before the demo.
+- Developing this i sometimes got stuck on what features to add and what to focus on and get stuck on developing features.
+- This meant i wasted time so i decided to break down my problem into smaller problems / issues.
+- As seen on the gitlab issue board i moved some issues which ive started and working on to their respective tabs while other final features are in the open. Some of the features are meant to be shown in the demo while others are meant for later once my system is at a stable point.
+- Finishing up on developing a the webapp with a Clean Smart hope app ui and some api calls that i will finish off after the demo.
+- For the demo i wanted to showcase just the basic features - Gain feedback and hopfully finish off and cleanup after.

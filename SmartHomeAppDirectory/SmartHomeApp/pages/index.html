@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Home - Raspberry Pi Control Panel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="E-Home Logo" class="logo-img">
+            </div>
+                <div>
+                    <h1>E-Home</h1>
+                    <p>Dashboard</p>
+                </div>
+            </div>
+            <div class="connection-status">
+                <span class="status-dot"></span>
+                <span>Dashboard Connected</span>
+            </div>
+        </header>
+
+        
+        <div class="content">
+            <!-- Camera Feed - loads frames from generate_frames -->
+            <div class="camera-section">
+                <div class="camera-container">
+                    <img id="cameraFeed" src="{{ url_for('video_feed') }}" alt="Camera Feed">
+                    <div class="camera-overlay">
+                        <div class="timestamp" id="timestamp">07:46:18</div>
+                    </div>
+                </div>
+            </div>
+
+            
+            <aside class="sidebar">
+                <!-- camera stats -->
+                <div class="info-panel">
+                    <div class="info-item">
+                        <span class="info-label">Status</span>
+                        <span class="status-badge" id="cameraStatus">Active</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Resolution</span>
+                        <span id="resolution">1280x720</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">FPS</span>
+                        <span id="fps">30</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Interface</span>
+                        <span id="interface">USB</span>
+                    </div>
+                </div>
+
+                <!-- Camera buttons -->
+                <div class="controls">
+                    <button class="btn btn-primary" id="stopStream">
+                        Stop Stream
+                    </button>
+                    <button class="btn btn-secondary" id="captureImage">
+                        Capture Image
+                    </button>
+                </div>
+
+                <!-- Kasa plug boxes -->
+                <div class="sockets-section">
+                    <h3>Power Sockets Control</h3>
+
+                    <div class="sockets-grid">
+                        <div class="socket-card" data-socket="socket1">
+                            <h4>Socket 1</h4>
+                            <p class="socket-status">Off</p>
+                            <p class="socket-kasa">Plug 1</p>
+                            <label class="toggle">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="socket-card" data-socket="socket2">
+                            <h4>Socket 2</h4>
+                            <p class="socket-status">Off</p>
+                            <p class="socket-kasa">Plug 2</p>
+                            <label class="toggle">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="socket-card" data-socket="socket3">
+                            <h4>Socket 3</h4>
+                            <p class="socket-status">Off</p>
+                            <p class="socket-kasa">Plug 3</p>
+                            <label class="toggle">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="socket-card" data-socket="socket4">
+                            <h4>Socket 4</h4>
+                            <p class="socket-status">Off</p>
+                            <p class="socket-kasa">Plug 4</p>
+                            <label class="toggle">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
