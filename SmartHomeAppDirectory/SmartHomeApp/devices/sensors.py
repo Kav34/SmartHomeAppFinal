@@ -13,7 +13,7 @@ def send_email( alerttext):
 
     fromaddr = 'smarthomepi234@gmail.com'  # from address 
     toaddr = 'smartuserpi234@outlook.com'  # to address
-    email_pass = 'eysy mwhr mdsj vyzx'  # password
+    email_pass = 'befh hpzl tfwk yasb'  # password
     elogin = 'smarthomepi234'  # login ID 
 
     try:
