@@ -61,6 +61,9 @@
 
 ## Week 9 [w/c 02/02/2026]
 
+- Started Dissertation, however i need to develop more so i have more for my write up - Focus on abstract and my literature review
+- ADD MORE COMMENTS
+
 ## Week 10 [w/c 09/02/2026]
 
 - Im falling a bit behind compared to my plan schedule mentioned in my report, however i now an confindent ill be able to catchup and complete majority of the features by this week or next week.

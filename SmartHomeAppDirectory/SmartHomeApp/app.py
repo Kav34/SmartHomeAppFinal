@@ -9,14 +9,9 @@ from io import BytesIO
 app = Flask(__name__, template_folder='pages')
 
 # USB camera
-picam2 = Picamera2()
-
-# camera resolution 
-camera_config = picam2.create_video_configuration(
-    main={"size": (1280, 720), "format": "XRGB8888"}
-)
-picam2.configure(camera_config)
-picam2.start()
+cap = cv2.VideoCapture(0)
+cap.set(cv2.CAP_PROP_FRAME_WIDTH, 1280)
+cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 720)
 
 
 time.sleep(2)
@@ -35,13 +30,12 @@ kasa_states = {
 #  - !!!CHECK ERROR with displaying image on page 
 
 def generate_frames():
-    
     while camera_active:
-        # get frames into array
-        frame = picam2.capture_array()        
-        # frame = jpeg, stores it in buffer - ret boolean
+        ret, frame = cap.read()
+        if not ret:
+            continue
+
         ret, buffer = cv2.imencode('.jpg', frame, [cv2.IMWRITE_JPEG_QUALITY, 85])
-        
         if not ret:
             continue
    
@@ -90,4 +84,4 @@ if __name__ == '__main__':
     try:
         app.run(host='0.0.0.0', port=5000, threaded=True)
     finally:
-        picam2.stop()
+        cap.release()
