@@ -72,45 +72,14 @@
                 <div class="sockets-section">
                     <h3>Power Sockets Control</h3>
 
-                    <div class="sockets-grid">
-                        <div class="socket-card" data-socket="socket1">
-                            <h4>Socket 1</h4>
-                            <p class="socket-status">Off</p>
-                            <p class="socket-kasa">Plug 1</p>
-                            <label class="toggle">
-                                <input type="checkbox">
-                                <span class="toggle-slider"></span>
-                            </label>
-                        </div>
+                        <!-- Scan button -->
+                        <button class="btn btn-primary" id="scanBtn">
+                            Scan for Plugs
+                        </button>
 
-                        <div class="socket-card" data-socket="socket2">
-                            <h4>Socket 2</h4>
-                            <p class="socket-status">Off</p>
-                            <p class="socket-kasa">Plug 2</p>
-                            <label class="toggle">
-                                <input type="checkbox">
-                                <span class="toggle-slider"></span>
-                            </label>
-                        </div>
-
-                        <div class="socket-card" data-socket="socket3">
-                            <h4>Socket 3</h4>
-                            <p class="socket-status">Off</p>
-                            <p class="socket-kasa">Plug 3</p>
-                            <label class="toggle">
-                                <input type="checkbox">
-                                <span class="toggle-slider"></span>
-                            </label>
-                        </div>
-
-                        <div class="socket-card" data-socket="socket4">
-                            <h4>Socket 4</h4>
-                            <p class="socket-status">Off</p>
-                            <p class="socket-kasa">Plug 4</p>
-                            <label class="toggle">
-                                <input type="checkbox">
-                                <span class="toggle-slider"></span>
-                            </label>
+                        <!-- Plugs appear here after scanning -->
+                        <div class="sockets-grid" id="socketsGrid">
+                            <p id="scanPrompt">Press scan to find plugs on your network</p>
                         </div>
                     </div>
                 </div>

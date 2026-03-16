@@ -1,9 +1,11 @@
-from flask import Flask, render_template, Response, jsonify
-from picamera2 import Picamera2
-import cv2
+from flask import Flask, render_template, Response, jsonify, request
+from kasa import Discover, Device as KasaDevice
+from dotenv import load_dotenv
+import cv2, asyncio, os, time
 import threading
-import time
 from io import BytesIO
+
+load_dotenv()
 
 # creates webpage
 app = Flask(__name__, template_folder='pages')
@@ -18,16 +20,12 @@ time.sleep(2)
 
 # if camera is running ?
 camera_active = True
-# this isnt right - check documentation later - REMINDER!!
-kasa_states = {
-    'socket1': {'kasa': 1, 'state': False},
-    'socket2': {'kasa': 2, 'state': False},
-    'socket3': {'kasa': 3, 'state': False},
-    'socket4': {'kasa': 4, 'state': False}
-}
+
+# stores plug in memory 
+discovered_devices = {}
 
 # captures frames from camera - formatting needed 
-#  - !!!CHECK ERROR with displaying image on page 
+
 
 def generate_frames():
     while camera_active:
@@ -64,21 +62,47 @@ def camera_status():
     })
 
 # NOT FINISHED.
-@app.route('/api/kasa/<socket_id>/toggle', methods=['POST'])
-def toggle_kasa(socket_id):
-    # kasa plug control - try finish for demo if not leave it till after - use README in documentation
-    if socket_id in kasa_states:
-        kasa_states[socket_id]['state'] = not kasa_states[socket_id]['state']
-        return jsonify({
-            'socket': socket_id,
-            'state': kasa_states[socket_id]['state'],
-            'kasa': kasa_states[socket_id]['kasa']
-        })
-    return jsonify({'error': 'Socket not found'}), 404
 
-@app.route('/api/kasa/status')
-def gpio_status():
-    return jsonify(kasa_states)
+@app.route('/api/kasa/scan', methods=['POST'])
+def scan():
+    async def _scan():
+        devices = await Discover.discover(
+            username=os.getenv("TPLINK_USERNAME"),
+            password=os.getenv("TPLINK_PASSWORD")
+        )
+        found = []
+        for addr, dev in devices.items():
+            await dev.update()
+            discovered_devices[addr] = dev  # stores by IP
+            found.append({
+                'alias': dev.alias,
+                'ip_address': addr,
+                'is_on': dev.is_on
+            })
+        return found
+
+    found = asyncio.run(_scan())
+    return jsonify({'devices': found})
+
+@app.route('/api/kasa/<path:ip>/toggle', methods=['POST'])
+def toggle(ip):
+    #Toggle plug on/off by IP address
+    async def _toggle():
+        dev = await KasaDevice.connect(
+            host=ip,
+            username=os.getenv("TPLINK_USERNAME"),
+            password=os.getenv("TPLINK_PASSWORD")
+        )
+        await dev.update()
+        if dev.is_on:
+            await dev.turn_off()
+        else:
+            await dev.turn_on()
+        await dev.update()
+        return dev.is_on
+
+    new_state = asyncio.run(_toggle())
+    return jsonify({'ip': ip, 'is_on': new_state})
 
 if __name__ == '__main__':
     try:

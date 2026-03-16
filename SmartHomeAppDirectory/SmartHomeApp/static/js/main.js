@@ -60,3 +60,58 @@ document.getElementById('stopStream').addEventListener('click', () => {
         alert('Stop Camera Stream - Havent added yet.');
     }
 });
+
+// Scan for plugs on the network
+document.getElementById('scanBtn').addEventListener('click', async () => {
+    const btn = document.getElementById('scanBtn');
+    const grid = document.getElementById('socketsGrid');
+    
+    btn.textContent = 'Scanning...';
+    btn.disabled = true;
+
+    const res = await fetch('/api/kasa/scan', { method: 'POST' });
+    const data = await res.json();
+
+    btn.textContent = 'Scan for Plugs';
+    btn.disabled = false;
+
+    if (data.devices.length === 0) {
+        grid.innerHTML = '<p>No plugs found. Check WiFi connection.</p>';
+        return;
+    }
+
+    // card for each plug
+    grid.innerHTML = '';
+    data.devices.forEach(device => {
+        const card = document.createElement('div');
+        card.className = 'socket-card';
+        card.innerHTML = `
+            <h4>${device.alias}</h4>
+            <p class="socket-status">${device.is_on ? 'On' : 'Off'}</p>
+            <p class="socket-kasa">${device.ip_address}</p>
+            <label class="toggle">
+                <input type="checkbox" ${device.is_on ? 'checked' : ''}>
+                <span class="toggle-slider"></span>
+            </label>
+        `;
+
+        
+        const checkbox = card.querySelector('input[type="checkbox"]');
+        const status = card.querySelector('.socket-status');
+
+        checkbox.addEventListener('change', async () => {
+            checkbox.disabled = true; // prevent double clicks
+
+            const res = await fetch(`/api/kasa/${device.ip_address}/toggle`, {
+                method: 'POST'
+            });
+            const result = await res.json();
+
+            checkbox.checked = result.is_on;
+            status.textContent = result.is_on ? 'On' : 'Off';
+            checkbox.disabled = false;
+        });
+
+        grid.appendChild(card);
+    });
+});
