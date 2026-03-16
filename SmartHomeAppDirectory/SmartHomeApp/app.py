@@ -63,7 +63,7 @@ PLUG_IP = os.getenv("PLUG_IP")
 
 async def get_plug():
     #connects to the plug - returns the device
-    dev = await Discover.discover_single(Plug_IP, username=USERNAME, password=PASSWORD)
+    dev = await Discover.discover_single(PLUG_IP, username=USERNAME, password=PASSWORD)
     await dev.update()
     return dev
 
