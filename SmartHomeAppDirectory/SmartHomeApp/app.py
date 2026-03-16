@@ -75,6 +75,23 @@ def status():
     is_on = asyncio.run(_status())
     return jsonify({"is_on": is_on})
 
+@app.route("/on", methods=["POST"])
+def turn_on():
+    async def _on():
+        dev = await get_plug()
+        await dev.turn_on()
+    asyncio.run(_on())
+    return jsonify({"success": True, "is_on": True})
+
+
+@app.route("/off", methods=["POST"])
+def turn_off():
+    async def _off():
+        dev = await get_plug()
+        await dev.turn_off()
+    asyncio.run(_off())
+    return jsonify({"success": True, "is_on": False})
+
 
 
 """
