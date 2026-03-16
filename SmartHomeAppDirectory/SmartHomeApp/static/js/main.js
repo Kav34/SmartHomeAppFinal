@@ -59,7 +59,11 @@ document.getElementById('stopStream').addEventListener('click', () => {
         // NEED TO FINISH
         alert('Stop Camera Stream - Havent added yet.');
     }
+
+    /*
 });
+
+
 
 // Scan for plugs on the network
 document.getElementById('scanBtn').addEventListener('click', async () => {
@@ -114,4 +118,6 @@ document.getElementById('scanBtn').addEventListener('click', async () => {
 
         grid.appendChild(card);
     });
+
+    */
 });

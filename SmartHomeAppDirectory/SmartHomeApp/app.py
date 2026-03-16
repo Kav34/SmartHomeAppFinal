@@ -21,12 +21,7 @@ time.sleep(2)
 # if camera is running ?
 camera_active = True
 
-# stores plug in memory 
-discovered_devices = {}
-
 # captures frames from camera - formatting needed 
-
-
 def generate_frames():
     while camera_active:
         ret, frame = cap.read()
@@ -61,8 +56,28 @@ def camera_status():
         'interface': 'USB'
     })
 
-# NOT FINISHED.
 
+USERNAME = os.getenv("TPLINK_USERNAME")
+PASSWORD = os.getenv("TPLINK_PASSWORD")
+PLUG_IP = os.getenv("PLUG_IP")
+
+async def get_plug():
+    #connects to the plug - returns the device
+    dev = await Discover.discover_single(Plug_IP, username=USERNAME, password=PASSWORD)
+    await dev.update()
+    return dev
+
+@app.route("/status")
+def status():
+    async def _status():
+        dev = await get_plug()
+        return dev.is_on
+    is_on = asyncio.run(_status())
+    return jsonify({"is_on": is_on})
+
+
+
+"""
 @app.route('/api/kasa/scan', methods=['POST'])
 def scan():
     async def _scan():
@@ -73,7 +88,7 @@ def scan():
         found = []
         for addr, dev in devices.items():
             await dev.update()
-            discovered_devices[addr] = dev  # stores by IP
+            discovered_devices[addr] = dev  # stores plug - FAIls to discover due to auth - connect by ip?
             found.append({
                 'alias': dev.alias,
                 'ip_address': addr,
@@ -84,25 +99,7 @@ def scan():
     found = asyncio.run(_scan())
     return jsonify({'devices': found})
 
-@app.route('/api/kasa/<path:ip>/toggle', methods=['POST'])
-def toggle(ip):
-    #Toggle plug on/off by IP address
-    async def _toggle():
-        dev = await KasaDevice.connect(
-            host=ip,
-            username=os.getenv("TPLINK_USERNAME"),
-            password=os.getenv("TPLINK_PASSWORD")
-        )
-        await dev.update()
-        if dev.is_on:
-            await dev.turn_off()
-        else:
-            await dev.turn_on()
-        await dev.update()
-        return dev.is_on
-
-    new_state = asyncio.run(_toggle())
-    return jsonify({'ip': ip, 'is_on': new_state})
+"""
 
 if __name__ == '__main__':
     try:
