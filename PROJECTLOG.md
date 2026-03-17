@@ -59,12 +59,27 @@
 - Creating the kasa smart plug code independently and testing to see if i can turn it on and off.
 - Tried to integrate it into my project which ill do this or next week.
 
-## Week 9 [w/c 02/02/2026]
+## Week 9 [w/c 02/03/2026]
 
 - Started Dissertation, however i need to develop more so i have more for my write up - Focus on abstract and my literature review
 - ADD MORE COMMENTS
 
-## Week 10 [w/c 09/02/2026]
+## Week 10 [w/c 09/03/2026]
 
 - Im falling a bit behind compared to my plan schedule mentioned in my report, however i now an confindent ill be able to catchup and complete majority of the features by this week or next week.
 - I also want to meet with my supervisor to discuss dissertations and showcase majority of the features of my project and recieve feedback. This will happen next week.
+- Ive done some work this week to catchup, Setting up my plug and creating endpoints to get the status, turn on and off the plug.
+- HOWEVER, it was working on sunday and then the plug got a firmware update which made the plug unable to be controlled via the python-kasa library, meaning my app no longer works with the plug.
+- I was lucky by being at home and my dad had a spare plug that was the same and it had older firmware, which worked.
+- This is a major issue as if the plug randomly updates, my app will stop working out of my control so this will be in discussion.
+
+## Week 11 [w/c 16/02/2026]
+
+- This weekend i was back home, so connecting to my network was a lot easier than my accomodations wifi which led me to find solutions that i will need to use for my viva.
+- I looked at mobile hotspots, laptop hotspots, etc., but im currently developing on my normal wifi and ill showcase on my hotspot most likely due to issues with my laptop hotspot and connecting the kasa plug.
+- Im also integrating the kasa plug feature into my webpage by assigning the endpoints to buttons and allowing the user to control the plug
+- I also plan on adding a feature that allows multiple plugs to be connected, and if possible allow the user to discover plugs and choose the plugs.
+- I also plan on a section that displays the data of my temperature sensor.
+- I wrote a sample program that shows my sensor working, so now i just need to get the data onto my dashboard.
+- Next week i plan on building my automation if, i get the plugs working as intended unless i run into wifi/data issues.
+- Meeting with supervisor this week to discuss progress.
