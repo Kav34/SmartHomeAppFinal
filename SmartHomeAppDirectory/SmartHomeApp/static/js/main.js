@@ -26,6 +26,7 @@ async function loadCameraStatus() {
 
 loadCameraStatus();
 
+/*
 // kasa plug toggle
 document.querySelectorAll('.socket-card').forEach(card => {
     const toggle = card.querySelector('input[type="checkbox"]');
@@ -48,7 +49,7 @@ document.querySelectorAll('.socket-card').forEach(card => {
     });
 });
 
-
+*/
 document.getElementById('captureImage').addEventListener('click', () => {
     alert('Image Captured - Havent added yet. ');
 });
@@ -59,6 +60,51 @@ document.getElementById('stopStream').addEventListener('click', () => {
         // NEED TO FINISH
         alert('Stop Camera Stream - Havent added yet.');
     }
+
+
+    let isOn = false;
+
+    async function fetchStatus() {
+      try {
+        const res = await fetch('/status');
+        const data = await res.json();
+        updateUI(data.is_on);
+      } catch (e) {
+        document.getElementById('error').textContent = 'Could not reach plug.';
+      }
+    }
+
+    async function toggle() {
+      const btn = document.getElementById('toggleBtn');
+      btn.disabled = true;
+      document.getElementById('error').textContent = '';
+      try {
+        const endpoint = isOn ? '/off' : '/on';
+        const res = await fetch(endpoint, { method: 'POST' });
+        const data = await res.json();
+        updateUI(data.is_on);
+      } catch (e) {
+        document.getElementById('error').textContent = 'Action failed. Try again.';
+      }
+      btn.disabled = false;
+    }
+
+    function updateUI(on) {
+      isOn = on;
+      const icon   = document.getElementById('icon');
+      const status = document.getElementById('statusText');
+      const btn    = document.getElementById('toggleBtn');
+
+      icon.className   = 'plug-icon ' + (on ? 'on' : 'off');
+      status.innerHTML = on
+        ? '<span class="on">ON</span>'
+        : '<span class="off">OFF</span>';
+      btn.textContent  = on ? 'Turn Off' : 'Turn On';
+      btn.className    = on ? 'turn-off' : 'turn-on';
+      btn.disabled     = false;
+    }
+
+    fetchStatus();
 
     /*
 });

@@ -1,7 +1,7 @@
-from flask import Flask, render_template, Response, jsonify, request
-from kasa import Discover, Device as KasaDevice
-from dotenv import load_dotenv
 import cv2, asyncio, os, time
+from flask import Flask, jsonify, render_template, Response, request
+from kasa import Discover
+from dotenv import load_dotenv
 import threading
 from io import BytesIO
 
@@ -57,12 +57,12 @@ def camera_status():
     })
 
 
-USERNAME = os.getenv("TPLINK_USERNAME")
-PASSWORD = os.getenv("TPLINK_PASSWORD")
+USERNAME = os.getenv("TAPO_USERNAME")
+PASSWORD = os.getenv("TAPO_PASSWORD")
 PLUG_IP = os.getenv("PLUG_IP")
 
 async def get_plug():
-    #connects to the plug - returns the device
+    #connects to the plug - returns the plugs
     dev = await Discover.discover_single(PLUG_IP, username=USERNAME, password=PASSWORD)
     await dev.update()
     return dev
