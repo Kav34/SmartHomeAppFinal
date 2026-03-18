@@ -37,16 +37,20 @@ def generate_frames():
         # pause function - should do one frame?
         yield (b'--frame\r\n'
                b'Content-Type: image/jpeg\r\n\r\n' + frame_bytes + b'\r\n')
-
+        
+        
+# default route to index page / dashboard (temp until login page complete)
 @app.route('/')
 def index():
     return render_template('index.html')
 
+# routes the camera feed to my frontend dashboard
 @app.route('/video_feed')
 def video_feed():
     return Response(generate_frames(),
                     mimetype='multipart/x-mixed-replace; boundary=frame')
 
+# 
 @app.route('/api/camera/status')
 def camera_status():
     return jsonify({
