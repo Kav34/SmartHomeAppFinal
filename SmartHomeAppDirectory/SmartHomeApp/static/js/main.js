@@ -77,7 +77,12 @@ function updateUI(on) {
         : '<span style="color:#eb5757;font-weight:bold">OFF</span>';
     btn.textContent = on ? 'Turn Off' : 'Turn On';
     btn.className   = on ? 'turn-off' : 'turn-on';
-    btn.disabled    = false;    
+    btn.disabled    = false;
+
+    // Highlight border when on
+    if (plugCard) {
+        plugCard.style.borderColor = on ? 'var(--primary-color)' : 'var(--border-color)';
+    }
 }
 
 fetchStatus();
