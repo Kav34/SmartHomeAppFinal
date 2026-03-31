@@ -4,6 +4,7 @@ from kasa import Discover
 from dotenv import load_dotenv
 import threading
 from io import BytesIO
+#from routes.devices import devices_bp
 
 load_dotenv()
 
@@ -121,6 +122,7 @@ def scan():
     return jsonify({'devices': found})
 
 """
+#app.register_blueprint(devices_bp)
 
 if __name__ == '__main__':
     try:
