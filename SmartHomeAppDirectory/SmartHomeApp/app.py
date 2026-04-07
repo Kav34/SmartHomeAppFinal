@@ -1,4 +1,4 @@
-import cv2, asyncio, os, time
+import cv2, asyncio, os, time, adafruit_dht
 from flask import Flask, jsonify, render_template, Response, request
 from kasa import Discover
 from dotenv import load_dotenv
