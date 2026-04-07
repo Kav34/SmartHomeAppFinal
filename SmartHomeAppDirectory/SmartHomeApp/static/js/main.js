@@ -85,4 +85,27 @@ function updateUI(on) {
     }
 }
 
+async function updateDHT() {
+    try {
+        const res = await fetch('/api/sensor/dht');
+        const data = await res.json();
+
+        if (data.error) {
+            document.getElementById('dhtTemp').textContent = 'Error';
+            document.getElementById('dhtHumidity').textContent = 'Error';
+            return;
+        }
+
+        document.getElementById('dhtTemp').textContent = `${data.temperature}°${data.unit}`;
+        document.getElementById('dhtHumidity').textContent = `${data.humidity}%`;
+        document.getElementById('dhtUpdated').textContent = new Date().toLocaleTimeString();
+    } catch (err) {
+        console.error('DHT fetch failed:', err);
+    }
+}
+
+
+updateDHT();
+setInterval(updateDHT, 5000); // updates ever 5 seconds
+
 fetchStatus();
