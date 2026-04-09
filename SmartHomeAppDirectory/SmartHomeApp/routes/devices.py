@@ -1,6 +1,33 @@
 """ROUTE file for all devices - clearing app.py"""
-from flask import Blueprint, jsonify
+from flask import Blueprint, jsonify, Response
+from services.devices.camera import generate_frames, get_status as cam_status
+from services.devices.smart_plug import status as plug_status, turn_on, turn_off
+from services.devices.temp_sensor import dht_sensor
 
-#from services.devices.camera import Camera
-#from services.devices.smart_plug import 
-#from services.devices.temp_sensor
+devices_bp = Blueprint('devices', __name__)
+
+# CAMERA ROUTES
+@devices_bp.route('/video_feed')
+def video_feed():
+    return Response(generate_frames(),
+                    mimetype='multipart/x-mixed-replace; boundary=frame')
+    
+@devices_bp.route('/api/camera/status')
+def camera_status():
+    return jsonify(cam_status())
+
+# TAPO PLUG
+
+@devices_bp.route('/status')
+def status():
+    return jsonify({"is_on": plug_status()})
+
+@devices_bp.route('/on', methods=['POST'])
+def on():
+    turn_on()
+    return jsonify({"success": True, "is_on": True})
+
+@devices_bp.route('/off', methods=['POST'])
+def off():
+    turn_off()
+    return jsonify({"success": True, "is_on": False})
