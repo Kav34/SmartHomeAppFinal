@@ -1,9 +1,38 @@
 <!DOCTYPE html>
 <html>
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Automation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
-    <h1>Automation Page</h1>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <img src="{{ url_for('static', filename='images/logo.png') }}" alt="E-Home Logo" class="logo-img">
+                </div>
+                <div>
+                   <h1>E-Home</h1>
+                   <p>Automations</p>
+                </div>
+            </div>
+
+            <nav class="navbar">
+                <a href="{{ url_for('index') }}" class="nav-link">Dashboard</a>
+            </nav>
+            
+            <div class="connection-status">
+                <span class="status-dot"></span>
+                <span>Connected</span>
+            </div>
+        </header>
+
+        <div class="automations-layout">
+            <h2 class="page-title">Automations</h2>
+        </div>
+
+    </div>
 </body>
 </html>

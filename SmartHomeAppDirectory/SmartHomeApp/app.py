@@ -1,9 +1,10 @@
-import cv2, asyncio, os, time, adafruit_dht, board
+import cv2, asyncio, os, time, adafruit_dht, board, json
 from flask import Flask, jsonify, render_template, Response, request
 from kasa import Discover
 from dotenv import load_dotenv
 import threading
 from io import BytesIO
+from pathlib import Path
 #from routes.devices import devices_bp
 
 load_dotenv()
