@@ -3,7 +3,7 @@ import adafruit_dht, board
 DHT_SENSOR = adafruit_dht.DHT11(board.D4) #DHT11 Sensor is connected to Pi
 
 #@app.route('/api/sensor/dht')
-def dht_sensor():
+def get_dht_sensor():
     try:
         temperature = DHT_SENSOR.temperature
         humidity = DHT_SENSOR.humidity

@@ -2,7 +2,7 @@
 from flask import Blueprint, jsonify, Response
 from services.devices.camera import generate_frames, camera_status
 from services.devices.smart_plug import status as plug_status, turn_on, turn_off
-from services.devices.temp_sensor import dht_sensor
+from services.devices.temp_sensor import get_dht_sensor
 
 devices_bp = Blueprint('devices', __name__)
 
@@ -36,5 +36,7 @@ def off():
 
 @devices_bp.route('/api/sensor/dht')
 def dht_sensor():
-    data, status_code = dht_sensor()
+    data, status_code = get_dht_sensor()
+    print(data)
+    print(status_code)
     return jsonify(data), status_code

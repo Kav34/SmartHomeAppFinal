@@ -12,7 +12,8 @@ time.sleep(2)
 # if camera is running ?
 camera_active = True
 
-# captures frames from camera - formatting needed 
+# captures frames from camera - formatting needed
+# Camera lags when user goes from one page to another then back to dashboard/camera page
 def generate_frames():
     while camera_active:
         ret, frame = cap.read()
