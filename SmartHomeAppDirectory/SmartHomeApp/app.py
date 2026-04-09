@@ -5,13 +5,17 @@ from dotenv import load_dotenv
 import threading
 from io import BytesIO
 from pathlib import Path
-#from routes.devices import devices_bp
+from routes.devices import devices_bp
+from services.devices.camera import release
 
-load_dotenv()
+#load_dotenv()
 
 # creates webpage
 app = Flask(__name__, template_folder='pages')
 
+app.register_blueprint(devices_bp)
+
+"""
 # USB camera
 cap = cv2.VideoCapture(0)
 cap.set(cv2.CAP_PROP_FRAME_WIDTH, 1280)
@@ -40,6 +44,7 @@ def generate_frames():
         yield (b'--frame\r\n'
                b'Content-Type: image/jpeg\r\n\r\n' + frame_bytes + b'\r\n')
         
+ """
         
 # default route to index page / dashboard (temp until login page complete)
 @app.route('/')
@@ -49,6 +54,8 @@ def index():
 @app.route('/automation')
 def automation():
     return render_template('automation.html')
+
+"""
 
 # routes the camera feed to my frontend dashboard
 @app.route('/video_feed')
@@ -120,13 +127,14 @@ def dht_sensor():
     except RuntimeError as e:
         return jsonify({'error': str(e)}), 500
     
-
+"""
 
 if __name__ == '__main__':
     try:
         app.run(host='0.0.0.0', port=5000, threaded=True)
     finally:
-        cap.release()
+        release()
+        #cap.release()
         
         
 """
@@ -152,4 +160,4 @@ def scan():
     return jsonify({'devices': found})
 
 """
-#app.register_blueprint(devices_bp)        
+     
