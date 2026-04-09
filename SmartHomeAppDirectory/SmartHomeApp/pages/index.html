@@ -34,6 +34,12 @@
                     <p>Dashboard</p>
                 </div>
             </div>
+
+            <nav class="navbar">
+                <a href="{{ url_for('dashboard') }}" class="nav-link">Dashboard</a>
+                <a href="{{ url_for('automation') }}" class="nav-link">Automation</a>
+            </nav>
+            
             <div class="connection-status">
                 <span class="status-dot"></span>
                 <span>Dashboard Connected</span>
