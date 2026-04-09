@@ -45,6 +45,10 @@ def generate_frames():
 def index():
     return render_template('index.html')
 
+@app.route('/automation')
+def automation():
+    return render_template('automation.html')
+
 # routes the camera feed to my frontend dashboard
 @app.route('/video_feed')
 def video_feed():
