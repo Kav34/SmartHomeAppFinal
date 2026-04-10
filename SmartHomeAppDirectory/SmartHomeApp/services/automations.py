@@ -2,6 +2,9 @@ import json
 from pathlib import Path
 from flask import Flask, Blueprint, jsonify, Response, render_template
 
+#automation_bp = Blueprint('automation', __name__)
+app = Flask(__name__) # REMOVE once tested routes
+
 AUTOMATIONS_FILE = Path('automations.json')
 
 # loads automations from json

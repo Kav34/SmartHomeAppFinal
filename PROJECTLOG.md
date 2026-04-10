@@ -73,7 +73,7 @@
 - I was lucky by being at home and my dad had a spare plug that was the same and it had older firmware, which worked.
 - This is a major issue as if the plug randomly updates, my app will stop working out of my control so this will be in discussion.
 
-## Week 11 [w/c 16/02/2026]
+## Week 11 [w/c 16/03/2026]
 
 - This weekend i was back home, so connecting to my network was a lot easier than my accomodations wifi which led me to find solutions that i will need to use for my viva.
 - I looked at mobile hotspots, laptop hotspots, etc., but im currently developing on my normal wifi and ill showcase on my hotspot most likely due to issues with my laptop hotspot and connecting the kasa plug.
@@ -83,3 +83,21 @@
 - I wrote a sample program that shows my sensor working, so now i just need to get the data onto my dashboard.
 - Next week i plan on building my automation if, i get the plugs working as intended unless i run into wifi/data issues.
 - Meeting with supervisor this week to discuss progress.
+
+## Week 12 [w/c 23/03/2026]
+
+- Fixed new Temperature sensor (DHT11) to my raspberry pi via the raspberry pi GPIO pins
+
+## Week 13 [w/c 30/03/2026]
+
+- Fixed new Temperature sensor (DHT11) to my raspberry pi via the raspberry pi GPIO pins
+- Wrote test code to get the temp sensor data displayed on the terminal and webpage 
+- Started working on the UI changes for DHT11 sensor to display on dashboard
+
+## Week 14 [w/c 06/04/2026]
+
+- Finish updating UI for DHT11 sensor to display as a infomation box on the dashboard
+- Added Flask backend for DHT11 sensor to read and display the data to the frontend via routes and logic
+- Did Not update so added JavaScript to allow the frontend webpage to update the DHT11 Sensor values every 5 seconds with a timer of last update
+- Fixed and Updated Dashboard NavBar with routes and matching UI
+- Plan on updating Project Log to look more readable and clean up unnecessary information and replace with new categories
