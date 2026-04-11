@@ -36,6 +36,7 @@ def create_automations():
         'when' : data['when'],
         'has' : data['has'],
         'then' : data['then'],
+        'label' : data.get('label', '')
     }
     automations.append(automation)
     save_automations(automations)
