@@ -28,12 +28,26 @@ def get_automations():
 
 @app.route('/api/automations', methods=['POST'])
 def create_automations():
-    return jsonify()
+    data = request.get_json()
+    automations = load_automations()
+    automation = {
+        'id' : str(time.time()),
+        'enabled' : True,
+        'when' : data['when'],
+        'has' : data['has'],
+        'then' : data['then'],
+    }
+    automations.append(automation)
+    save_automations(automations)
+    return jsonify(automation), 201
 
 @app.route('/api/automations/<automation_id>', methods=['DELETE'])
-def delete_automation():
-    return jsonify()
+def delete_automation(automation_id):
+    automations = [a for a in load_automations() if a['id'] != automation_id]
+    save_automations(automations)
+    return jsonify({'success' : True})
 
 @app.route('/api/automations/<automation_id>/toggle', methods=['POST'])
-def toggle_automation():
+def toggle_automation(automation_id):
+    automations = load_automations()
     return jsonify()
