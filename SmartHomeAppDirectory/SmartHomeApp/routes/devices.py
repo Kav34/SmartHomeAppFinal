@@ -13,7 +13,7 @@ def video_feed():
                     mimetype='multipart/x-mixed-replace; boundary=frame')
     
 @devices_bp.route('/api/camera/status')
-def camera_status():
+def get_camera_status():
     return jsonify(camera_status())
 
 # TAPO PLUG
