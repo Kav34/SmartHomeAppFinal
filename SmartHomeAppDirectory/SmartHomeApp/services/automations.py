@@ -100,5 +100,6 @@ def run_automations():
         time.sleep(10) 
 
 # runs into an error - check later
-automation_thread = threading.Thread(target=run_automations, daemon=True)
-automation_thread.start()
+def start_automation_engine():
+    automation_thread = threading.Thread(target=run_automations, daemon=True)
+    automation_thread.start()
