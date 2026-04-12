@@ -1,8 +1,12 @@
-import json
+import json, time, asyncio, threading
 from pathlib import Path
-from flask import Flask, Blueprint, jsonify, Response, render_template
+from flask import Flask, Blueprint, jsonify, Response, render_template, request
+from services.devices.smart_plug import get_plug
+from services.devices.temp_sensor import DHT_SENSOR
+import RPi.GPIO as GPIO
 
-automation_bp = Blueprint('automation', __name__)
+#automation_bp = Blueprint('automation', __name__)
+#app = Flask(__name__) # REMOVE once tested routes
 
 
 AUTOMATIONS_FILE = Path('automations.json')
@@ -20,14 +24,14 @@ def save_automations(automations):
 
 # temp routes until works -> then isolate routes
 
-# ROUTES
+# -----  ROUTES ----- 
 
-@app.route('/api/automations', methods=['GET'])
-def get_automations():
-    return jsonify(load_automations())
+#@app.route('/api/automations', methods=['GET'])
+#def get_automations():
+#    return jsonify(load_automations())
 
-@app.route('/api/automations', methods=['POST'])
-def create_automations():
+#@app.route('/api/automations', methods=['POST'])
+def create_automations(data):
     data = request.get_json()
     automations = load_automations()
     automation = {
@@ -40,24 +44,27 @@ def create_automations():
     }
     automations.append(automation)
     save_automations(automations)
-    return jsonify(automation), 201
+    return automation
 
-@app.route('/api/automations/<automation_id>', methods=['DELETE'])
+#@app.route('/api/automations/<automation_id>', methods=['DELETE'])
 def delete_automation(automation_id):
     automations = [a for a in load_automations() if a['id'] != automation_id]
     save_automations(automations)
-    return jsonify({'success' : True})
+#    return jsonify({'success' : True})
 
-@app.route('/api/automations/<automation_id>/toggle', methods=['POST'])
+#@app.route('/api/automations/<automation_id>/toggle', methods=['POST'])
 def toggle_automation(automation_id):
     automations = load_automations()
     for a in automations:
         if a['id'] == automation_id:
             a['enabled'] = not a['enabled']
     save_automations(automations)
-    return jsonify({'success' : True})
+#    return jsonify({'success' : True})
 
 def run_automations():
+    GPIO.setmode(GPIO.BCM)
+    GPIO.setup(21, GPIO.IN)
+    
     while True:
         try:
             automations = load_automations()
@@ -76,10 +83,6 @@ def run_automations():
                         triggered = True
 
                 elif auto['when'] == 'motion':
-                    
-                    import RPi.GPIO as GPIO
-                    GPIO.setmode(GPIO.BCM)
-                    GPIO.setup(21, GPIO.IN)  
                     triggered = GPIO.input(21) == GPIO.HIGH
 
                 if triggered:

@@ -6,9 +6,9 @@ import threading
 from io import BytesIO
 from pathlib import Path
 from routes.devices import devices_bp
-#from routes.automations import automations_bp
+from routes.automations import automations_bp
 from services.devices.camera import release
-#from services.automations import start_automation_engine
+from services.automations import start_automation_engine
 
 #load_dotenv()
 
@@ -16,7 +16,7 @@ from services.devices.camera import release
 app = Flask(__name__, template_folder='pages')
 
 app.register_blueprint(devices_bp)
-#app.register_blueprint(automations_bp)
+app.register_blueprint(automations_bp)
 
 """
 # USB camera
@@ -133,7 +133,7 @@ def dht_sensor():
 """
 
 if __name__ == '__main__':
-    #start_automation_engine()
+    start_automation_engine()
     try:
         app.run(host='0.0.0.0', port=5000, threaded=True)
     finally:
