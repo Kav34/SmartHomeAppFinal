@@ -2,8 +2,8 @@ import json
 from pathlib import Path
 from flask import Flask, Blueprint, jsonify, Response, render_template
 
-#automation_bp = Blueprint('automation', __name__)
-#app = Flask(__name__) # REMOVE once tested routes
+automation_bp = Blueprint('automation', __name__)
+
 
 AUTOMATIONS_FILE = Path('automations.json')
 
@@ -56,3 +56,46 @@ def toggle_automation(automation_id):
             a['enabled'] = not a['enabled']
     save_automations(automations)
     return jsonify({'success' : True})
+
+def run_automations():
+    while True:
+        try:
+            automations = load_automations()
+            for auto in automations:
+                if not auto.get('enabled'):
+                    continue
+
+                triggered = False
+
+                if auto['when'] == 'temp':
+                    temp = DHT_SENSOR.temperature
+                    op, val = auto['has'][0], float(auto['has'][1:])
+                    if op == '>' and temp > val:
+                        triggered = True
+                    elif op == '<' and temp < val:
+                        triggered = True
+
+                elif auto['when'] == 'motion':
+                    
+                    import RPi.GPIO as GPIO
+                    GPIO.setmode(GPIO.BCM)
+                    GPIO.setup(21, GPIO.IN)  
+                    triggered = GPIO.input(21) == GPIO.HIGH
+
+                if triggered:
+                    async def fire():
+                        dev = await get_plug()
+                        if auto['then'] == 'plug_on':
+                            await dev.turn_on()
+                        elif auto['then'] == 'plug_off':
+                            await dev.turn_off()
+                    asyncio.run(fire())
+
+        except Exception as e:
+            print(f"Automation engine error: {e}")
+
+        time.sleep(10) 
+
+# runs into an error - check later
+automation_thread = threading.Thread(target=run_automations, daemon=True)
+automation_thread.start()
