@@ -1,10 +1,11 @@
-import RPi.GPIO as GPIO
+"""
+#import RPi.GPIO as GPIO
 import time
 import smtplib
 
-GPIO.setmode(GPIO.BCM)
-PIR_PIN = 21
-GPIO.setup(PIR_PIN, GPIO.IN)
+#GPIO.setmode(GPIO.BCM)
+#PIR_PIN = 18
+#GPIO.setup(PIR_PIN, GPIO.IN)
 
 last_email_time = 0
 email_cooldown = 150
@@ -26,7 +27,7 @@ def send_email( alerttext):
         print("Email failed:", e)
 
 
-def MOTION(PIR_PIN):
+#def MOTION(PIR_PIN):
     global last_email_time
     current_time = time.time()
     
@@ -43,10 +44,11 @@ print("Ready")
 
 
 try:
-    GPIO.add_event_detect(PIR_PIN, GPIO.RISING, callback=MOTION)
+#    GPIO.add_event_detect(PIR_PIN, GPIO.RISING, callback=MOTION)
     while 1:
         time.sleep(100)
 except KeyboardInterrupt:   
     print(" Quit")
  
-GPIO.cleanup()
+#GPIO.cleanup()
+"""

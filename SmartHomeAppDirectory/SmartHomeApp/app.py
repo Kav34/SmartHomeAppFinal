@@ -14,6 +14,8 @@ from services.automations import start_automation_engine
 
 # creates webpage
 app = Flask(__name__, template_folder='pages')
+print("MAIN -------------start_automation_engine()xxxxxxxxxxxxxxxxxxxxxxx")
+start_automation_engine()
 
 app.register_blueprint(devices_bp)
 app.register_blueprint(automations_bp)
@@ -133,7 +135,7 @@ def dht_sensor():
 """
 
 if __name__ == '__main__':
-    start_automation_engine()
+    
     try:
         app.run(host='0.0.0.0', port=5000, threaded=True)
     finally:

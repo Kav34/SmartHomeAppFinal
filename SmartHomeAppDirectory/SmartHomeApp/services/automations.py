@@ -3,10 +3,12 @@ from pathlib import Path
 from flask import Flask, Blueprint, jsonify, Response, render_template, request
 from services.devices.smart_plug import get_plug
 from services.devices.temp_sensor import DHT_SENSOR
-import RPi.GPIO as GPIO
+from gpiozero import MotionSensor
+#import RPi.GPIO as GPIO
 
 #automation_bp = Blueprint('automation', __name__)
 #app = Flask(__name__) # REMOVE once tested routes
+
 
 
 AUTOMATIONS_FILE = Path('automations.json')
@@ -62,9 +64,14 @@ def toggle_automation(automation_id):
 #    return jsonify({'success' : True})
 
 def run_automations():
+    print("APP -------------startrun_automations_automation_engine()tttttttttttttttttttt")
+    pir = MotionSensor(21)
+    """GPIO.setwarnings(False)
     GPIO.setmode(GPIO.BCM)
-    GPIO.setup(21, GPIO.IN)
-    
+    PIR_PIN = 21
+    GPIO.setup(PIR_PIN, GPIO.IN) """
+    print("[AUTOMATION STARTED]")
+   # GPIO.add_event_detect(PIR_PIN, GPIO.RISING, callback=MOTION)
     while True:
         try:
             automations = load_automations()
@@ -75,31 +82,51 @@ def run_automations():
                 triggered = False
 
                 if auto['when'] == 'temp':
-                    temp = DHT_SENSOR.temperature
-                    op, val = auto['has'][0], float(auto['has'][1:])
-                    if op == '>' and temp > val:
-                        triggered = True
-                    elif op == '<' and temp < val:
-                        triggered = True
+                    try:
+                        temp = DHT_SENSOR.temperature
+                        op, val = auto['has'][0], float(auto['has'][1:])
+                        if op == '>' and temp > val:
+                            triggered = True
+                        elif op == '<' and temp < val:
+                            triggered = True
+                    except RuntimeError as e:
+                        print(f"[Automation] DHT failed: {e}")
+                        continue                
 
                 elif auto['when'] == 'motion':
-                    triggered = GPIO.input(21) == GPIO.HIGH
+                    #pin_state = GPIO.input(21)
+                    triggered = pir.motion_detected
+                    print(f"[Automation] Motion pin state: {triggered}")
+                    #triggered = pin_state == GPIO.HIGH
+
+                print(f"[Automation] '{auto['label']}' triggered={triggered}")
 
                 if triggered:
-                    async def fire():
+                    print(f"[Automation] Firing action: {auto['when'] } - {auto['then']}")
+
+                    async def fire(action=auto['then']): 
                         dev = await get_plug()
-                        if auto['then'] == 'plug_on':
-                            await dev.turn_on()
-                        elif auto['then'] == 'plug_off':
-                            await dev.turn_off()
+                        try:
+                            if action == 'plug_on':                                
+                                await dev.turn_on()
+                                time.sleep(2)
+                            elif action == 'plug_off':
+                                await dev.turn_off()
+                                time.sleep(2)
+                            print(f"[Automation] Action complete: {action}")
+                        finally:
+                            await dev.protocol.close()
                     asyncio.run(fire())
 
         except Exception as e:
             print(f"Automation engine error: {e}")
 
-        time.sleep(10) 
-
+        time.sleep(4)
 # runs into an error - check later
 def start_automation_engine():
+    print("AUTOMATION -------------start_automation_engine()yyyyyyyyyyyyyyyyyyyyyyyy")
     automation_thread = threading.Thread(target=run_automations, daemon=True)
     automation_thread.start()
+
+def MOTION(PIR_PIN):
+     print("Motion Detected.5555555555555555555555")
