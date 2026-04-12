@@ -3,7 +3,7 @@ from pathlib import Path
 from flask import Flask, Blueprint, jsonify, Response, render_template
 
 #automation_bp = Blueprint('automation', __name__)
-app = Flask(__name__) # REMOVE once tested routes
+#app = Flask(__name__) # REMOVE once tested routes
 
 AUTOMATIONS_FILE = Path('automations.json')
 
@@ -51,4 +51,8 @@ def delete_automation(automation_id):
 @app.route('/api/automations/<automation_id>/toggle', methods=['POST'])
 def toggle_automation(automation_id):
     automations = load_automations()
-    return jsonify()
+    for a in automations:
+        if a['id'] == automation_id:
+            a['enabled'] = not a['enabled']
+    save_automations(automations)
+    return jsonify({'success' : True})
