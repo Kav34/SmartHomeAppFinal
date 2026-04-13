@@ -32,7 +32,32 @@
         <div class="automations-layout">
             <h2 class="page-title">Automations</h2>
 
+            <div class="builder-card">
+            <h3> New Automation </h3>
+
+            <div class="builder-row">
+                <span class="builder-level">WHEN</span>
+                <select class="builder-select" id="whenSelect">
+                <option value="temp">Temperature Sensor</option>
+                        <option value="motion">Motion Detector</option>
+                    </select>
+                </div>
+
+                 <div class="builder-row">
+                    <span class="builder-label">HAS</span>
+                    <div class="has-row" id="hasRow">
+                </div>
+            </div>
+
             
+            <div class="builder-row">
+                <span class="builder-label">THEN</span>
+                 <select class="builder-select" id="thenSelect">
+                    <option value="plug_on">Turn ON Tapo Plug</option>
+                    <option value="plug_off">Turn OFF Tapo Plug</option>
+                 </select>
+            </div>
+
         </div> 
     </div>
 </body>
