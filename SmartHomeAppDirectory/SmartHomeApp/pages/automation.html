@@ -37,7 +37,7 @@
 
             <div class="builder-row">
                 <span class="builder-level">WHEN</span>
-                <select class="builder-select" id="whenSelect">
+                <select class="builder-select" id="whenSelect" onchange="updateHasOptions()">
                 <option value="temp">Temperature Sensor</option>
                         <option value="motion">Motion Detector</option>
                     </select>
@@ -58,7 +58,56 @@
                  </select>
             </div>
 
-        </div> 
-    </div>
+            <button>Add Automation</button>
+        </div>
+
+        <!--drop down list of options -- Add more comments LATER!!!!!!!!-->
+        <div class="automations-list" id="automationsList">
+            <div class="empty-state">Loading Automations...</div>
+        </div>
+    </div> 
+</div>
+
+<script>
+    function updateHasOptions() {
+        const when = document.getElementById('whenSelect').value;
+        const hasRow = document.getElementById('hasRow');
+
+        if (when === 'temp') {
+            hasRow.innerHTML = `
+                <select class="builder-select" id="tempOp">
+                  <option value=">">Above</option>
+                  <option value="<">Below</option>
+                </select>
+                <input class="builder-input" id="tempVal" type="number" value="67" style="width: 80px;">
+                <span>°C</span>
+            `;
+        } else {
+            hasRow.innerHTML = `
+                <select class="builder-select" id="motionState">
+                    <option value="detected">Motion Detected</option>
+                </select>
+            `;
+        }
+    }
+
+    function getHasValue() {
+            const when = document.getElementById('whenSelect').value;
+            if (when === 'temp') {
+                const op = document.getElementById('tempOp').value;
+                const val = document.getElementById('tempVal').value;
+                return `${op}${val}`;
+            } else {
+                return 'detected';
+            }
+        }
+
+    async function addAutomation() {
+        const when = document.getElementById('whenSelect').value;
+        const has = getHasValue();
+        const then = document.getElementById('thenSelect').value;
+    }
+</script>
+
 </body>
 </html>
