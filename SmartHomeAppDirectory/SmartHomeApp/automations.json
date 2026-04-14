@@ -14,29 +14,5 @@
     "has": "detected",
     "then": "plug_on",
     "label": "Motion motion detected \u2192 Turn ON Tapo Plug"
-  },
-  {
-    "id": "1776190077.2741358",
-    "enabled": true,
-    "when": "motion",
-    "has": "detected",
-    "then": "plug_on",
-    "label": "Motion motion detected \u2192 Turn ON Tapo Plug"
-  },
-  {
-    "id": "1776190084.2955205",
-    "enabled": true,
-    "when": "motion",
-    "has": "detected",
-    "then": "plug_on",
-    "label": "Motion motion detected \u2192 Turn ON Tapo Plug"
-  },
-  {
-    "id": "1776190191.8734887",
-    "enabled": true,
-    "when": "temp",
-    "has": ">67",
-    "then": "plug_on",
-    "label": "Temperature above 67\u00b0C \u2192 Turn ON Tapo Plug"
   }
 ]

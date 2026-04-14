@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Automation</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        
+    </style>
 </head>
 <body>
     <div class="container">
@@ -33,7 +36,7 @@
             <h2 class="page-title">Automations</h2>
 
             <div class="builder-card">
-            <h3>New Automation</h3>
+            <h3 style="font: size 1rem; color: var(--text-secondary);">New Automation</h3>
 
             <div class="builder-row">
                 <span class="builder-label">WHEN</span>
@@ -141,6 +144,18 @@
             return;
         }
 
+        list.innerHTML = automations.map(a => `
+           <div class="automation-card ${a.enabled ? '' : 'disabled'}">
+               <div class="automation-summary">${a.label || a.when + ' → ' + a.then}</div>
+               <div class="automation-actions">
+                   <label class="toggle">
+                       <input type="checkbox" ${a.enabled ? 'checked' : ''} onchange="toggleAutomation('${a.id}')">
+                       <span class="toggle-slider"></span>
+                   </label>
+                    <button class="btn-icon" onclick="deleteAutomation('${a.id}')">X</button>
+                </div>
+            </div>
+        `).join('');
     }
 
     updateHasOptions();
