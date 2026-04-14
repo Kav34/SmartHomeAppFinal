@@ -33,10 +33,10 @@
             <h2 class="page-title">Automations</h2>
 
             <div class="builder-card">
-            <h3> New Automation </h3>
+            <h3>New Automation</h3>
 
             <div class="builder-row">
-                <span class="builder-level">WHEN</span>
+                <span class="builder-label">WHEN</span>
                 <select class="builder-select" id="whenSelect" onchange="updateHasOptions()">
                 <option value="temp">Temperature Sensor</option>
                         <option value="motion">Motion Detector</option>
@@ -58,7 +58,7 @@
                  </select>
             </div>
 
-            <button>Add Automation</button>
+            <button class="btn btn-primary" style="width: fit-content;" onclick="addAutomation()" >+ Add Automation</button>
         </div>
 
         <!--drop down list of options -- Add more comments LATER!!!!!!!!-->
@@ -106,7 +106,45 @@
         const when = document.getElementById('whenSelect').value;
         const has = getHasValue();
         const then = document.getElementById('thenSelect').value;
+
+        const sensorLabel = when === 'temp' ? 'Temperature' : 'Motion';
+        const hasLabel = when === 'temp'
+           ? `${has[0] === '>' ? 'above' : 'below'} ${has.slice(1)}°C` : 'motion detected';
+        const thenLabel = then === 'plug_on' ? 'Turn ON Tapo Plug' : 'Turn OFF Tapo Plug';
+
+        await fetch('/api/automations', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ when, has, then, label: `${sensorLabel} ${hasLabel} → ${thenLabel}` }) 
+        });
+
+        loadAutomations();
     }
+
+    async function deleteAutomation(id) {
+        await fetch(`/api/automations/${id}`, { method: 'DELETE' });
+        loadAutomations();
+    }
+
+    async function toggleAutomation(id) {
+        await fetch(`/api/automations/${id}/toggle`, { method: 'POST' });
+        loadAutomations();
+    }
+
+    async function loadAutomations() {
+        const res = await fetch('/api/automations');
+        const automations = await res.json();
+        const list = document.getElementById('automationsList');
+
+        if (automations.length === 0) {
+            list.innerHTML = '<div class="empty-state">No automations yet. Add one above!</div>';
+            return;
+        }
+
+    }
+
+    updateHasOptions();
+    loadAutomations();
 </script>
 
 </body>
