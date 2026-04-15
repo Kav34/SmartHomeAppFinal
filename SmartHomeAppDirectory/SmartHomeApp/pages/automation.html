@@ -6,6 +6,49 @@
     <title>Automation</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     <style>
+        .automations-layout {
+            padding: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: 1rem;
+        }
+
+        .page-title {
+            font-size: 1.5;
+            font-weight: 600;
+        }
+
+        .builder-card {
+            background: var(--bg-dark);
+            border-radius: 16px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .builder-row {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .builder-label {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            width: 50px;
+        }
+
+        .builder-select, .builder-input {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 0.7rem 0.8rem;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
         
     </style>
 </head>
