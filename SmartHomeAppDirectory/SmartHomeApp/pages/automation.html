@@ -11,12 +11,12 @@
             max-width: 900px;
             margin: 0 auto;
             display: flex;
-            flex-direction: 1rem;
+            flex-direction: column;
             gap: 2rem;
         }
 
         .page-title {
-            font-size: 1.5;
+            font-size: 1.5rem;
             font-weight: 600;
         }
 
@@ -33,6 +33,7 @@
             display: flex;
             align-items: center;
             gap: 1rem;
+            flex-wrap: wrap;
         }
 
         .builder-label {
@@ -55,13 +56,18 @@
             cursor: pointer;
         }
 
+        .builder-select:focus, .builder-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
         .has-row {
             display: flex;
             align-items: center;
             gap: 0.5rem;
         }
 
-        .automation-list {
+        .automations-list {
             display: flex;
             flex-direction: column;
             gap: 0.75rem;
@@ -74,7 +80,7 @@
             padding: 1rem 1.25rem;
             display: flex;
             align-items: center;
-            justify-items: space-between;
+            justify-content: space-between;
             gap: 1rem;
         }
 
@@ -83,6 +89,7 @@
         }
 
         .automation-summary {
+            font-size: 0.9rem;
             color: var(--text-primary);
         }
 
@@ -91,10 +98,30 @@
             font-weight: 600;
         }
 
-        .automations-actions {
+        .automation-actions {
             display: flex;
             align-items: center;
-            gap: 0.75;  ;
+            gap: 0.75rem;  
+        }
+
+        .btn-icon {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .btn-icon:hover {
+            color: var(--danger-color);
+            border-color: var(--danger-color);
         }
 
         .empty-state {
@@ -104,9 +131,6 @@
             font-size: 1rem;
         }
 
-
-
-        
     </style>
 </head>
 <body>
@@ -136,7 +160,7 @@
             <h2 class="page-title">Automations</h2>
 
             <div class="builder-card">
-            <h3 style="font: size 1rem; color: var(--text-secondary);">New Automation</h3>
+            <h3 style="font-size: 1rem; color: var(--text-secondary);">New Automation</h3>
 
             <div class="builder-row">
                 <span class="builder-label">WHEN</span>

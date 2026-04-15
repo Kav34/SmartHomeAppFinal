@@ -1,13 +1,5 @@
 [
   {
-    "id": "1776019913.0387933",
-    "enabled": true,
-    "when": "motion",
-    "has": "detected",
-    "then": "plug_off",
-    "label": "Motion motion detected \u2192 Turn OFF Tapo Plug"
-  },
-  {
     "id": "1776019914.7312698",
     "enabled": true,
     "when": "motion",
