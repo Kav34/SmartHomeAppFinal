@@ -37,7 +37,9 @@
             font-size: 1rem;
             font-weight: 700;
             color: var(--primary-color);
+            text-transform: uppercase;
             width: 50px;
+            flex-shrink: 0;
         }
 
         .builder-select, .builder-input {
@@ -48,6 +50,31 @@
             border-radius: 8px;
             font-size: 1rem;
         }
+
+        .has-row {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .automation-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .automation-card {
+            background: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1rem 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-items: space-between;
+            gap: 1rem;
+        }
+
+
 
         
     </style>
