@@ -11,3 +11,6 @@ def load_config():
             'browser_notification' : True
         }
     return json.loads(CONFIG_FILE.read_text())
+
+def save_config(data):
+    CONFIG_FILE.write_text(json.dumps(data, indent=2))
