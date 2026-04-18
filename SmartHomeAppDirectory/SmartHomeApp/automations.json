@@ -6,5 +6,13 @@
     "has": "detected",
     "then": "plug_on",
     "label": "Motion motion detected \u2192 Turn ON Tapo Plug"
+  },
+  {
+    "id": "1776414988.8894944",
+    "enabled": true,
+    "when": "motion",
+    "has": "detected",
+    "then": "plug_off",
+    "label": "Motion motion detected \u2192 Turn OFF Tapo Plug"
   }
 ]

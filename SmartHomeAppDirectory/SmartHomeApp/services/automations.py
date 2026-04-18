@@ -4,6 +4,7 @@ from flask import Flask, Blueprint, jsonify, Response, render_template, request
 from services.devices.smart_plug import get_plug
 from services.devices.temp_sensor import DHT_SENSOR
 from gpiozero import MotionSensor
+from datetime import datetime
 #import RPi.GPIO as GPIO
 
 #automation_bp = Blueprint('automation', __name__)
@@ -66,14 +67,20 @@ def toggle_automation(automation_id):
 def run_automations():
     print("APP -------------startrun_automations_automation_engine()tttttttttttttttttttt")
     pir = MotionSensor(21)
+    schedule_executed_today = set()
     """GPIO.setwarnings(False)
     GPIO.setmode(GPIO.BCM)
     PIR_PIN = 21
     GPIO.setup(PIR_PIN, GPIO.IN) """
     print("[AUTOMATION STARTED]")
    # GPIO.add_event_detect(PIR_PIN, GPIO.RISING, callback=MOTION)
+   
     while True:
         try:
+            now = datetime.now()
+            current_time = now.strftime('%H:%M') #SCHEDULE AUTOMATION (Any TIME of day)
+            today = now.strftime('%Y-%m-%d')
+            
             automations = load_automations()
             for auto in automations:
                 if not auto.get('enabled'):
@@ -91,13 +98,18 @@ def run_automations():
                             triggered = True
                     except RuntimeError as e:
                         print(f"[Automation] DHT failed: {e}")
-                        continue                
-
+                        continue
+          
                 elif auto['when'] == 'motion':
                     #pin_state = GPIO.input(21)
                     triggered = pir.motion_detected
                     print(f"[Automation] Motion pin state: {triggered}")
                     #triggered = pin_state == GPIO.HIGH
+                    
+                elif auto['when'] == 'schedule':
+                    schedule_key = f"{auto['id']}-{today}"
+                    if current_time == auto['has'] and schedule_key not in schedule_executed_today:
+                        triggered = True     
 
                 print(f"[Automation] '{auto['label']}' triggered={triggered}")
 
@@ -122,7 +134,9 @@ def run_automations():
             print(f"Automation engine error: {e}")
 
         time.sleep(4)
-# runs into an error - check later
+        
+        
+
 def start_automation_engine():
     print("AUTOMATION -------------start_automation_engine()yyyyyyyyyyyyyyyyyyyyyyyy")
     automation_thread = threading.Thread(target=run_automations, daemon=True)
