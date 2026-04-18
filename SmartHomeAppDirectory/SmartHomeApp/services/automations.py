@@ -101,16 +101,15 @@ def run_automations():
                         continue
           
                 elif auto['when'] == 'motion':
-                    #pin_state = GPIO.input(21)
                     triggered = pir.motion_detected
                     print(f"[Automation] Motion pin state: {triggered}")
-                    #triggered = pin_state == GPIO.HIGH
                     
                 elif auto['when'] == 'schedule':
                     schedule_key = f"{auto['id']}-{today}"
                     if current_time == auto['has'] and schedule_key not in schedule_executed_today:
-                        triggered = True     
-
+                        triggered = True 
+                        schedule_executed_today.add(schedule_key)
+                        
                 print(f"[Automation] '{auto['label']}' triggered={triggered}")
 
                 if triggered:
