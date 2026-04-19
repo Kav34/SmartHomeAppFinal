@@ -60,6 +60,10 @@ def index():
 def automation():
     return render_template('automation.html')
 
+@app.route('/settings')
+def settings():
+    return render_template('settings.html')
+
 """
 
 # routes the camera feed to my frontend dashboard

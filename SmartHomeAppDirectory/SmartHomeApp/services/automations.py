@@ -1,20 +1,50 @@
-import json, time, asyncio, threading
+import json, time, asyncio, threading, smtplib
 from pathlib import Path
 from flask import Flask, Blueprint, jsonify, Response, render_template, request
 from services.devices.smart_plug import get_plug
 from services.devices.temp_sensor import DHT_SENSOR
 from gpiozero import MotionSensor
 from datetime import datetime
-#import RPi.GPIO as GPIO
+from services.config import load_config, save_config
 
-#automation_bp = Blueprint('automation', __name__)
-#app = Flask(__name__) # REMOVE once tested routes
+# --- Email Notification ---
+
+def send_event(message):
+    config = load_config()
+    if config.get('user_email'):
+        send_notification_email(config['user_email'], message)
+    
+    
 
 
+def send_notification_email(to_mail, message):
+    try:
+        from_mail = 'smarthomepi234@gmail.com'
+        email_pass = 'befh hpzl tfwk yasb'
+        server = smtplib.SMTP_SSL('smtp.gmail.com', 465)
+        server.login(from_mail, email_pass)
+        server.sendmail(from_mail, to_mail, f"Subject: E-Home Alert\n\n{message}")
+        server.close()
+        print(f"EMAIL SENTTTTTTTTTTTTT {to_mail}")
+    except Exception as e:
+        print(f"EMAIL DID NOTTTT SENDDDDDD{e}")
+        
+
+def capture_video_for_5sec():
+    try:
+#Start video or photo and maybe attach to email
+
+# return video location
+#Stop video
+        print(f" ")
+    except Exception as e:
+        print(f" ")
+
+# ----- Automation Functions ----- 
 
 AUTOMATIONS_FILE = Path('automations.json')
 
-# loads automations from json
+# loads json automation file
 def load_automations():
     if AUTOMATIONS_FILE.exists():
         return json.loads(AUTOMATIONS_FILE.read_text())
@@ -25,13 +55,6 @@ def save_automations(automations):
     AUTOMATIONS_FILE.write_text(json.dumps(automations, indent=2))
     
 
-# temp routes until works -> then isolate routes
-
-# -----  ROUTES ----- 
-
-#@app.route('/api/automations', methods=['GET'])
-#def get_automations():
-#    return jsonify(load_automations())
 
 #@app.route('/api/automations', methods=['POST'])
 def create_automations(data):
@@ -49,11 +72,13 @@ def create_automations(data):
     save_automations(automations)
     return automation
 
+
 #@app.route('/api/automations/<automation_id>', methods=['DELETE'])
 def delete_automation(automation_id):
     automations = [a for a in load_automations() if a['id'] != automation_id]
     save_automations(automations)
 #    return jsonify({'success' : True})
+
 
 #@app.route('/api/automations/<automation_id>/toggle', methods=['POST'])
 def toggle_automation(automation_id):
@@ -63,6 +88,7 @@ def toggle_automation(automation_id):
             a['enabled'] = not a['enabled']
     save_automations(automations)
 #    return jsonify({'success' : True})
+
 
 def run_automations():
     print("APP -------------startrun_automations_automation_engine()tttttttttttttttttttt")
