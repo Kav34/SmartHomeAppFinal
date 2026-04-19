@@ -132,7 +132,7 @@ def run_automations():
         except Exception as e:
             print(f"Automation engine error: {e}")
 
-        time.sleep(4)
+        time.sleep(5)
         
         
 

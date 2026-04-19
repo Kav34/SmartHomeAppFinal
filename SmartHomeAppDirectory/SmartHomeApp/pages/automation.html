@@ -165,16 +165,17 @@
             <div class="builder-row">
                 <span class="builder-label">WHEN</span>
                 <select class="builder-select" id="whenSelect" onchange="updateHasOptions()">
-                <option value="temp">Temperature Sensor</option>
-                        <option value="motion">Motion Detector</option>
-                    </select>
-                </div>
-
-                 <div class="builder-row">
-                    <span class="builder-label">HAS</span>
-                    <div class="has-row" id="hasRow">
-                </div>
+                    <option value="temp">Temperature Sensor</option>
+                    <option value="motion">Motion Detector</option>
+                    <option value="schedule">Schedule Time</option>
+                </select>
             </div>
+
+            <div class="builder-row">
+                <span class="builder-label">HAS</span>
+                <div class="has-row" id="hasRow">
+            </div>
+          </div>      
 
             
             <div class="builder-row">
@@ -188,7 +189,7 @@
             <button class="btn btn-primary" style="width: fit-content;" onclick="addAutomation()" >+ Add Automation</button>
         </div>
 
-        <!--drop down list of options -- Add more comments LATER!!!!!!!!-->
+        <!--drop down list of options -- Add more comments LATER + fix indentation!!!!!!!!-->
         <div class="automations-list" id="automationsList">
             <div class="empty-state">Loading Automations...</div>
         </div>
@@ -209,13 +210,16 @@
                 <input class="builder-input" id="tempVal" type="number" value="67" style="width: 80px;">
                 <span>°C</span>
             `;
-        } else {
+        } else if (when ==='motion') {
             hasRow.innerHTML = `
                 <select class="builder-select" id="motionState">
                     <option value="detected">Motion Detected</option>
                 </select>
             `;
-        }
+        } else if (when === 'schedule') {
+            hasRow.innerHTML=`
+            <input class="builder-input" id="sceduleTime" type="time" value="16:00">
+        `}
     }
 
     function getHasValue() {
