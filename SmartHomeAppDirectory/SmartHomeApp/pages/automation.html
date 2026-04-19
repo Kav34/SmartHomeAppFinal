@@ -218,7 +218,7 @@
             `;
         } else if (when === 'schedule') {
             hasRow.innerHTML=`
-            <input class="builder-input" id="sceduleTime" type="time" value="16:00">
+            <input class="builder-input" id="scheduleTime" type="time" value="16:00">
         `}
     }
 
@@ -227,7 +227,9 @@
             if (when === 'temp') {
                 const op = document.getElementById('tempOp').value;
                 const val = document.getElementById('tempVal').value;
-                return `${op}${val}`;
+                return `${op}${val}`;  // returns the operator and value
+            } else if (when === 'schedule') { 
+                return document.getElementById('scheduleTime').value;  // returns the Time
             } else {
                 return 'detected';
             }
