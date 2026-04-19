@@ -1,18 +1,26 @@
 [
   {
-    "id": "1776019914.7312698",
+    "id": "1776618830.4484193",
+    "enabled": true,
+    "when": "schedule",
+    "has": "18:14",
+    "then": "plug_on",
+    "label": "Schedule at 18:14 Turn ON Tapo Plug"
+  },
+  {
+    "id": "1776618998.4696124",
+    "enabled": true,
+    "when": "schedule",
+    "has": "18:16",
+    "then": "plug_off",
+    "label": "Schedule at 18:16 Turn OFF Tapo Plug"
+  },
+  {
+    "id": "1776619436.386651",
     "enabled": true,
     "when": "motion",
     "has": "detected",
     "then": "plug_on",
-    "label": "Motion motion detected \u2192 Turn ON Tapo Plug"
-  },
-  {
-    "id": "1776566776.1831255",
-    "enabled": true,
-    "when": "motion",
-    "has": "detected",
-    "then": "plug_off",
-    "label": "Motion motion detected \u2192 Turn OFF Tapo Plug"
+    "label": "Motion motion ddetected Turn ON Tapo Plug"
   }
 ]

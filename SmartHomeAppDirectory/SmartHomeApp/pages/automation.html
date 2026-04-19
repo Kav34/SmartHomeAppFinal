@@ -239,16 +239,28 @@
         const when = document.getElementById('whenSelect').value;
         const has = getHasValue();
         const then = document.getElementById('thenSelect').value;
-
-        const sensorLabel = when === 'temp' ? 'Temperature' : 'Motion';
-        const hasLabel = when === 'temp'
-           ? `${has[0] === '>' ? 'above' : 'below'} ${has.slice(1)}°C` : 'motion detected';
         const thenLabel = then === 'plug_on' ? 'Turn ON Tapo Plug' : 'Turn OFF Tapo Plug';
+
+        let hasLabel;
+        if (when === 'temp') {
+            hasLabel = `${has[0] === '>' ? 'above' : 'below'} ${has.slice(1)}°C`;
+        } else if (when === 'schedule') {
+            hasLabel = `at ${has}`;
+        } else {
+            hasLabel = 'motion ddetected';
+        }
+
+        const whenLabel = { temp: 'Temperature', motion: 'Motion', schedule: 'Schedule'}[when]
+        const label = `${whenLabel} ${hasLabel} ${thenLabel}`;
+
+    //    const sensorLabel = when === 'temp' ? 'Temperature' : 'Motion';
+    //    const hasLabel = when === 'temp' ? `${has[0] === '>' ? 'above' : 'below'} ${has.slice(1)}°C` : 'motion detected';
+        
 
         await fetch('/api/automations', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ when, has, then, label: `${sensorLabel} ${hasLabel} → ${thenLabel}` }) 
+            body: JSON.stringify({ when, has, then, label }) 
         });
 
         loadAutomations();
