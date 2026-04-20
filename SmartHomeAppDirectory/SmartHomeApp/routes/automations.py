@@ -1,5 +1,6 @@
 from flask import Blueprint, jsonify, request
-from services.automations import load_automations, create_automations, delete_automation, toggle_automation
+from services.automations import load_automations, create_automations, delete_automation, toggle_automation, latest_event
+from services.config import load_config, save_config
 
 automations_bp = Blueprint('automations', __name__)
 
@@ -22,3 +23,18 @@ def delete_automation_route(automation_id):
 def toggle_automation_route(automation_id):
     toggle_automation(automation_id)
     return jsonify({'success': True})
+
+@automations_bp.route('/api/events/latest')
+def get_latest_event():
+    return jsonify(latest_event)
+
+@automations_bp.route('/api/config', methods=['GET'])
+def get_config():
+    config = load_config()
+    return jsonify(config)
+
+@automations_bp.route('/api/config', methods=['POST'])
+def update_config():
+    save_config(request.get_json())
+    return jsonify({'success': True})
+

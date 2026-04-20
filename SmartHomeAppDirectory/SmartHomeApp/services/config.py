@@ -6,9 +6,9 @@ CONFIG_FILE = Path('config.json')
 def load_config():
     if not CONFIG_FILE.exists():
         return {
-            'user_email' : '',
-            'email_notification' : False,
-            'browser_notification' : True
+            'user_email': '',
+            'email_notifications': False,
+            'browser_notifications': True
         }
     return json.loads(CONFIG_FILE.read_text())
 

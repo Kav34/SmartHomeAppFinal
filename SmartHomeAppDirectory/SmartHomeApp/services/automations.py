@@ -9,9 +9,21 @@ from services.config import load_config, save_config
 
 # --- Email Notification ---
 
-def send_event(message):
+latest_event = {
+    'type' : None,
+    'message' : None,
+    'timestamp' : None
+}
+
+def send_event(event_type, message):
+    global latest_event
+    latest_event = {
+        'type' : event_type,
+        'message' : message,
+        'timestamp' : time.time()
+    }
     config = load_config()
-    if config.get('user_email'):
+    if config.get('email_notifications') and config.get('user_email'):
         send_notification_email(config['user_email'], message)
     
     
@@ -128,6 +140,8 @@ def run_automations():
           
                 elif auto['when'] == 'motion':
                     triggered = pir.motion_detected
+                    if triggered:
+                        send_event('motion', 'Motion Has Been Detected.')
                     print(f"[Automation] Motion pin state: {triggered}")
                     
                 elif auto['when'] == 'schedule':
