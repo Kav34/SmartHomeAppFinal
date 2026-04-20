@@ -1,4 +1,4 @@
-import json, time, asyncio, threading, smtplib
+import json, time, asyncio, threading, smtplib, cv2
 from pathlib import Path
 from flask import Flask, Blueprint, jsonify, Response, render_template, request
 from services.devices.smart_plug import get_plug
@@ -6,6 +6,7 @@ from services.devices.temp_sensor import DHT_SENSOR
 from gpiozero import MotionSensor
 from datetime import datetime
 from services.config import load_config, save_config
+from services.devices.camera import cap
 
 # --- Email Notification ---
 
@@ -42,15 +43,21 @@ def send_notification_email(to_mail, message):
         print(f"EMAIL DID NOTTTT SENDDDDDD{e}")
         
 
-def capture_video_for_5sec():
-    try:
-#Start video or photo and maybe attach to email
+def capture_frame():
+    ret, frame = cap.read()
+    if not ret:
+        return None
+    ret, buffer = cv2.imencode('.jpg', frame, [cv2.IMWRITE_JPEG_QUALITY, 85])
+    if not ret:
+        return None
+    return buffer.tobytes()
+    
+    
+#gets a frame from camera then should attach to email function and send as an image
 
 # return video location
 #Stop video
-        print(f" ")
-    except Exception as e:
-        print(f" ")
+        
 
 # ----- Automation Functions ----- 
 
