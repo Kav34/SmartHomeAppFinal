@@ -2,7 +2,117 @@
 <html lang="en">
 <head>
     <title>Settings</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/logo.png') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/settings.css') }}">
+    <style>
+        .settings-layout {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            gap: 2rem;
+            padding: 2rem;
+            flex: 1;
+            align-items: start;
+        }
+
+        .settings-nav {
+            background: var(--bg-dark);
+            border-radius: 16px;
+            padding: 1rem;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 90px;
+        }
+
+        .settings-nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            border-radius: 8px;
+            color: var(--text-secondary);
+        }
+
+        .settings-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .settings-card {
+            background: var(--bg-dark);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .settings-card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75;
+            margin-bottom: 1.25rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .settings-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+        }
+
+        .settings-grid .info-item {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: flex-start;
+            border-bottom: none;
+        }
+
+
+        .settings-input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            padding: 0.9rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .settings-input {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 0.6rem 0.9rem;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            width: 100%;
+            transition: border-color 0.2s;
+            outline: none;
+        }
+
+        .settings-footer {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding-top: 0.5rem;
+        }
+
+        .save-msg {
+            color: var(--success-color);
+            font-size: 0.9rem;
+            display: none;
+            align-items: center;
+            gap: 0.4;
+
+        }
+
+        .settings-divider {
+            height: 1px;
+            background: var(--border-color);
+            margin: 0.25rem 0;
+        }
+
+
+    </style>
 </head>
 <body>
     <div class="container">
@@ -28,11 +138,26 @@
             </div>
         </header>
 
-        <div>              
+        <div class="settings-layout">
+            
+            <aside class="settings-nav">
+                <h3>Settings</h3>
+                <a class="settings-nav-link active" href="#notifications">                 
+                    Notifications
+                </a>
+            </aside>
 
-            <div class="info-panel">
-                <h3>Notifications</h3>
-                <div>
+            <div class="settings-content">
+
+                <div class="settings-card" id="notifications">
+                    <div class="settings-card-header">
+                        <div>
+                            <h2>Notifications</h2>
+                            <p>Control When You Recieve Alerts</p>
+                        </div>                        
+                    </div>
+
+                    <div class="settings-grid">
                     <div class="info-item">
                         <span class="info-label">Email Notifications</span>
                         <label class="toggle">
@@ -40,24 +165,31 @@
                             <span class="toggle-slider"></span>
                         </label>
                     </div>
-                    <div class="info-label">
-                        <span class="info-label">Email Notifications</span>
+                    <div class="info-item">
+                        <span class="info-label">Browser Notifications</span>
                         <label class="toggle">
-                            <input type="checkbox" id="email_notifications">
+                            <input type="checkbox" id="browser_notifications">
                             <span class="toggle-slider"></span>
                         </label>
                     </div>
-                    <div>
-                        <label>Notification Email Address</label>
-                        <input id="user_email" type="email" class="builder-input"> 
-                    </div>                    
+                </div> 
+
+
+                <div class="settings-divider"></div>
+
+                <div class="settings-input-group">
+                    <label for="user_email">Notification Email Address</label>
+                    <input id="user_email" type="email" class="settings-input" placeholder="user@mail.com">
                 </div>
             </div>
 
-            <button class="btn btn-primary" onclick="saveSettings()">Save Settings</button>
-            <p id="saveMsg" style="color:var(--success-color); font-size:0.875rem; display:none;">✓ Settings saved</p>
+            <div class="settings-footer">
+                <button class="btn btn-primary" onclick="saveSettings()">Save Settings</button>
+                <span class="save-msg" id="saveMsg">Settings Saved</span>
+            </div>
         </div>
     </div>
+</div>
 
     
 <script>
