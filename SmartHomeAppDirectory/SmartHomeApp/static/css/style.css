@@ -358,7 +358,10 @@ body {
     color: var(--text-secondary);
     font-size: 0.9rem;
     font-weight: 500;
+    display: flex;
+    align-items: center;
     transition: 0.2s;
+    gap: 0.5rem;
 }
 
 .nav-link:hover {
@@ -368,3 +371,9 @@ body {
 .nav-link.active {
     color: var(--primary-color);
 }
+
+.nav-icon {
+            width: 18px;
+            height: 18px;
+            object-fit: contain;
+        }

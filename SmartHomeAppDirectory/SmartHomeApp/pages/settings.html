@@ -24,12 +24,33 @@
             top: 90px;
         }
 
+        .settings-nav h3 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            padding: 0.5rem 0.5rem;
+        }
+
         .settings-nav-link {
             display: flex;
             align-items: center;
             gap: 0.7rem;
             border-radius: 8px;
+            padding: 0.7rem 0.7rem;
             color: var(--text-secondary);
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .settings-nav-link.hover {
+            background: var(--bg-card);
+            color: var(--text-primary);
+        }
+
+        .settings-nav-link.active {
+            background: var(--bg-card);
+            color: var(--primary-color);
         }
 
         .settings-content {
@@ -111,6 +132,13 @@
             margin: 0.25rem 0;
         }
 
+        .nav-icon {
+            width: 18px;
+            height: 18px;
+            object-fit: contain;
+        }
+
+
 
     </style>
 </head>
@@ -128,8 +156,14 @@
             </div>
 
             <nav class="navbar">
-                <a href="{{ url_for('index') }}" class="nav-link">Dashboard</a>
-                <a href="{{ url_for('automation') }}" class="nav-link">Automation</a>
+                <a href="{{ url_for('index') }}" class="nav-link">
+                    <img src="{{ url_for('static', filename='images/dashboard.png') }}" class="nav-icon">
+                    Dashboard
+                </a>
+                <a href="{{ url_for('automation') }}" class="nav-link">
+                    <img src="{{ url_for('static', filename='images/automation.png') }}" class="nav-icon">
+                    Automation
+                </a>
             </nav>
             
             <div class="connection-status">
@@ -141,8 +175,12 @@
         <div class="settings-layout">
             
             <aside class="settings-nav">
-                <h3>Settings</h3>
-                <a class="settings-nav-link active" href="#notifications">                 
+                <div>
+                   <h3>Settings</h3>
+                </div>
+                
+                <a class="settings-nav-link active" href="#notifications">
+                    <img src="{{ url_for('static', filename='images/noti-bell.png') }}" alt="Notifications" class="nav-icon">                 
                     Notifications
                 </a>
             </aside>
@@ -152,8 +190,9 @@
                 <div class="settings-card" id="notifications">
                     <div class="settings-card-header">
                         <div>
+                            <img src="{{ url_for('static', filename='images/noti-bell.png') }}" alt="Notifications" class="nav-icon">
                             <h2>Notifications</h2>
-                            <p>Control When You Recieve Alerts</p>
+                            <p>Control When You Recieve Alerts Below:</p>
                         </div>                        
                     </div>
 

@@ -147,8 +147,19 @@
                 </div>
             </div>
 
-            <nav class="navbar">
-                <a href="{{ url_for('index') }}" class="nav-link">Dashboard</a>
+           <nav class="navbar">
+                <a href="{{ url_for('index') }}" class="nav-link">
+                    <img src="{{ url_for('static', filename='images/dashboard.png') }}" class="nav-icon">
+                    Dashboard
+                </a>
+                <a href="{{ url_for('automation') }}" class="nav-link">
+                    <img src="{{ url_for('static', filename='images/automation.png') }}" class="nav-icon">
+                    Automation
+                </a>
+                <a href="{{ url_for('settings') }}" class="nav-link">
+                    <img src="{{ url_for('static', filename='images/settings.png') }}" class="nav-icon">
+                    Automation
+                </a>
             </nav>
             
             <div class="connection-status">
