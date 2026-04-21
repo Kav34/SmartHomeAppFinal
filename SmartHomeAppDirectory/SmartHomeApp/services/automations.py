@@ -6,7 +6,10 @@ from services.devices.temp_sensor import DHT_SENSOR
 from gpiozero import MotionSensor
 from datetime import datetime
 from services.config import load_config, save_config
+from email.mime.multipart import MIMEMultipart
+from email.mime.image import MIMEImage
 from services.devices.camera import cap
+
 
 # --- Email Notification ---
 
@@ -34,9 +37,23 @@ def send_notification_email(to_mail, message):
     try:
         from_mail = 'smarthomepi234@gmail.com'
         email_pass = 'befh hpzl tfwk yasb'
+        
+        msg = MIMEMultipart()
+        msg['From'] = from_mail
+        msg['To'] = to_mail
+        msg['Subject'] = 'ALERTTT!!!! MOTION DETECTED!!!'
+        
+        
+        
+        frame_bytes = capture_frame()
+        if frame_bytes:
+            image = MIMEImage(frame_bytes, name='picture.jpg')
+            image.add_header('Content-Disposition', 'attachment', filename='picture.jpg') #test to see if attachment or inline isbettr?
+            msg.attach(image)
+        
         server = smtplib.SMTP_SSL('smtp.gmail.com', 465)
         server.login(from_mail, email_pass)
-        server.sendmail(from_mail, to_mail, f"Subject: E-Home Alert\n\n{message}")
+        server.sendmail(from_mail, to_mail, msg.as_string)
         server.close()
         print(f"EMAIL SENTTTTTTTTTTTTT {to_mail}")
     except Exception as e:
