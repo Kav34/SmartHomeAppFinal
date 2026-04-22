@@ -8,7 +8,13 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
     
-    <style>    
+    <style>
+        h3 {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }    
+
     button {
       padding: 0.9rem 3rem;
       border: none;
@@ -23,6 +29,32 @@
     button:hover { transform: scale(1.05); }
     button:disabled { opacity: 0.5; cursor: wait; }
     .error { margin-top: 1rem; color: #eb5757; font-size: 0.9rem; }
+
+    .graph-section {
+    margin-top: 1.5rem;
+    }
+
+    .graph-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+    }
+
+    .graph-title {
+        
+    }
+
+    .graph-button {
+        
+    }
+
+
+    .graph-chart-container {
+        
+    }
+
+
   </style>
 </head>
 <body>
@@ -123,10 +155,13 @@
 
                 <!-- Kasa plug boxes -->
                 <div class="sockets-section">
-                    <h3>Power Socket Control</h3>
+                    <h3>
+                        <img src="{{ url_for('static', filename='images/plug1.png') }}" class="socket-icon">
+                        Power Socket Control
+                    </h3>
                     <div class="sockets-grid" style="grid-template-columns: 1fr;">
                         <div class="socket-card" id="plugCard">
-                            <h4>🔌 Smart Plug</h4>
+                            <h4>Smart Plug</h4>
                             <p class="socket-status" id="plugStatus">Loading...</p>
                             <button id="toggleBtn" disabled onclick="toggle()">...</button>
                             <p class="error" id="error"></p>
@@ -138,7 +173,7 @@
                 <div class="graph-header">
                     <h3 class="graph-title">Temperature History</h3>
                     <div class="graph-button">
-                        <button onclick="" id="" class="btn btn-secondary">Refresh</button>
+                        <button onclick="loadGraph(1)" id="btn1m" class="btn btn-secondary">Refresh</button>
                     </div>
                 </div>
                 <div class="graph-chart-container">

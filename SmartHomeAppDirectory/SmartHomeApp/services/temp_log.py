@@ -20,7 +20,7 @@ def save_temp_log(log):
 def log_temperature(temp):
     log = load_temp_log()
     log.append({'temp': temp, 'timestamp': time.time()}) #only stores temp as humidity val doesnt rlly change much
-    save_temp_log(log[-250:]) #saves the last amount of readings butt prob check display???
+    save_temp_log(log[-290:]) #stores the last 290 readings from the DHT Sensor
     
 def get_recent_log(mins=1):
     log = load_temp_log()

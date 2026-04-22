@@ -115,24 +115,82 @@ async function updateDHT() {
 async function loadGraph(mins = 1) {
     currentMins = mins;
 
-    ['refresh'].forEach(h => {
+    ['1'].forEach(h => {
         const btn = document.getElementById(`btn${h}h`);
     });
 
-/*    try {
-        const res = await fetch(`/api/sensor/history?hours=${hours}`);
+   try {
+        const res = await fetch(`/api/sensor/history?mins=${mins}`);
         const data = await res.json();
 
         if (data.length === 0) {
             console.log('NOOOO TEMPPPP HISTORYYYY!!!!');
             return;
         }
+
+        const labels = data.map(d => formatTimestamp(d.timestamp));
+        const temps = data.map(d => d.temp);
+        const context = document.getElementById('tempChart').getContext('2d');
+
+        if (tempChart) {
+            tempChart.data.labels = labels;
+            tempChart.data.datasets[0].data = temps;
+            tempChart.update();
+        } else {
+            tempChart = new Chart(context, {
+                type: 'line',
+                data: {
+                    labels,
+                    datasets: [{
+                        data: temps,
+                        borderColor: '#3b82f6',
+                        backgroundColor: '#1b1f2f',
+                        borderWidth: 1,
+                        fill: true,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        tooltip: {
+                            backgroundColor: '#1e293b', 
+                            borderColor: '#334155',
+                            borderWidth: 1,
+                            titleColor: '#cbd5e1',  //Colours should work for nowish? change later once added finished
+                            bodyColor: '#f8fafc',
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: {},
+                            ticks: {
+                                color: '',
+                                maxTicksLimit: 5,
+                                font: {size: 11} }
+                        },
+                        y: {
+                            grid: {color: '#334155'},
+                            ticks: {
+                                color: '',
+                                font: {size: 11},
+                             }                            
+                        }
+                    }
+                }
+            }); 
+        }
+
+         
+   } catch (e) {
+    console.error('GRAPH HAS FAILEDDDDDD', e);
    }
-*/
-    
+
+  
 }
 
-
+loadGraph(1);
+setInterval(() => loadGraph(currentMins), 15000); //updates the graph every 15 secondss
 updateDHT();
 setInterval(updateDHT, 5000); // updates ever 5 seconds
 
