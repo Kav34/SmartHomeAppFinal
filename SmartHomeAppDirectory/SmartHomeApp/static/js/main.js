@@ -8,6 +8,14 @@ function updateTimestamp() {
 setInterval(updateTimestamp, 1000);
 updateTimestamp();
 
+let tempChart = null;
+let currentMins = 1;
+
+function formatTimestamp(ts) {
+    const d = new Date(ts * 1000);
+    return d.toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'});
+}
+
 // camera status
 async function loadCameraStatus() {
     try {
@@ -102,6 +110,26 @@ async function updateDHT() {
     } catch (err) {
         console.error('DHT fetch failed:', err);
     }
+}
+
+async function loadGraph(mins = 1) {
+    currentMins = mins;
+
+    ['refresh'].forEach(h => {
+        const btn = document.getElementById(`btn${h}h`);
+    });
+
+/*    try {
+        const res = await fetch(`/api/sensor/history?hours=${hours}`);
+        const data = await res.json();
+
+        if (data.length === 0) {
+            console.log('NOOOO TEMPPPP HISTORYYYY!!!!');
+            return;
+        }
+   }
+*/
+    
 }
 
 

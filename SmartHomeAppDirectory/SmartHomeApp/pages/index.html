@@ -6,6 +6,8 @@
     <title>E-Home - Raspberry Pi Control Panel</title>
     <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/logo.png') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+    
     <style>    
     button {
       padding: 0.9rem 3rem;
@@ -54,7 +56,7 @@
             
             <div class="connection-status">
                 <span class="status-dot"></span>
-                <span>Dashboard Connected</span>
+                <span>Connected</span>
             </div>
         </header>
 
@@ -132,6 +134,17 @@
                     </div>
                 </div>
             </aside>
+            <div class="graph-section">
+                <div class="graph-header">
+                    <h3 class="graph-title">Temperature History</h3>
+                    <div class="graph-button">
+                        <button onclick="" id="" class="btn btn-secondary">Refresh</button>
+                    </div>
+                </div>
+                <div class="graph-chart-container">
+                    <canvas id="tempChart"></canvas>
+                </div>
+            </div>
         </div>
     </div>
 

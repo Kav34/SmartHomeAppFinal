@@ -7,6 +7,7 @@ from gpiozero import MotionSensor
 from datetime import datetime
 from services.config import load_config, save_config
 from email.mime.multipart import MIMEMultipart
+from email.mime.text import MIMEText
 from email.mime.image import MIMEImage
 from services.devices.camera import cap
 
@@ -41,19 +42,18 @@ def send_notification_email(to_mail, message):
         msg = MIMEMultipart()
         msg['From'] = from_mail
         msg['To'] = to_mail
-        msg['Subject'] = 'ALERTTT!!!! MOTION DETECTED!!!'
-        
-        
+        msg['Subject'] = 'ALERT! MOTION DETECTED!'        
+        msg.attach(MIMEText(f"{message}\n\nMotion Picture attached", 'plain'))
         
         frame_bytes = capture_frame()
         if frame_bytes:
             image = MIMEImage(frame_bytes, name='picture.jpg')
-            image.add_header('Content-Disposition', 'attachment', filename='picture.jpg') #test to see if attachment or inline isbettr?
+            image.add_header('Content-Disposition', 'attachment', filename='picture.jpg')
             msg.attach(image)
         
         server = smtplib.SMTP_SSL('smtp.gmail.com', 465)
         server.login(from_mail, email_pass)
-        server.sendmail(from_mail, to_mail, msg.as_string)
+        server.sendmail(from_mail, to_mail, msg.as_string())
         server.close()
         print(f"EMAIL SENTTTTTTTTTTTTT {to_mail}")
     except Exception as e:

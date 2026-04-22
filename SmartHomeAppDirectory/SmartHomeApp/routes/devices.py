@@ -1,8 +1,9 @@
 """ROUTE file for all devices - clearing app.py"""
-from flask import Blueprint, jsonify, Response
+from flask import Blueprint, jsonify, Response, request
 from services.devices.camera import generate_frames, camera_status
 from services.devices.smart_plug import status as plug_status, turn_on, turn_off
 from services.devices.temp_sensor import get_dht_sensor
+from services.temp_log import log_temperature, get_recent_log
 
 devices_bp = Blueprint('devices', __name__)
 
@@ -39,4 +40,11 @@ def dht_sensor():
     data, status_code = get_dht_sensor()
     print(data)
     print(status_code)
+    if status_code == 200:
+        log_temperature(data['temperature'])
     return jsonify(data), status_code
+
+@devices_bp.route('/api/sensor/history')
+def temp_history():
+    mins = request.args.get('mins', 1, type=int)
+    return jsonify(get_recent_log(mins))
