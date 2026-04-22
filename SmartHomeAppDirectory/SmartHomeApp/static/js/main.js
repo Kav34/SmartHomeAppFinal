@@ -188,6 +188,7 @@ async function loadGraph(mins = 1) {
                 }
             }); 
         }
+        document.getElementById('graphLastUpdated').textContent= `Updated: ${new Date().toLocaleTimeString()}`;
 
          
    } catch (e) {

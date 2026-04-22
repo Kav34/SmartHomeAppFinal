@@ -66,6 +66,13 @@
         height: 280px;
     }
 
+    .graph-updated {
+        font-size: 0.8rem;
+        color: var(--text-secondary);
+        margin-left: auto;
+
+    }
+
   </style>
 </head>
 <body>
@@ -122,6 +129,9 @@
                 </div>
                 <div class="graph-chart-container">
                     <canvas id="tempChart"></canvas>
+                </div>
+                <div>
+                    <span id="graphLastUpdated" class="graph-updated">---</span>
                 </div>
             </div>
         </div>
