@@ -156,7 +156,27 @@
 - Fixed and Updated Dashboard NavBar with routes and matching UI
 - Plan on updating Project Log to look more readable and clean up unnecessary information and replace with new categories
 
+**To Do:** Work on integrating automation engine with webpage
+
 ---
 
 ## Week 15 [w/c 13/04/2026]
 
+- Updated Automation page with Rows to display created Automations
+- Added Delete Automations + Toggle and Load Automation Functionality
+- Added CSS Styling to Automation Page + Automation UI Card + Matched Layout with E-Home Theme
+- Had a meeting with my supervisor to showcase progress and discuss dissertation and viva.
+- Reflected on progress made, said the automation system was what he was looking for and suggested additional features that i could add.
+- I will schedule another meeting to discuss dissertation Progress
+
+- Added Settings Page and Configuration JSON file (Stores user information that they can change)
+- Added Schedule logic to automation engine - Reflecting on suggestions from my supervisor 
+- Schedular allows user to choose when to turn on or off the plug.
+
+- Updated Automation Page UI to now show the schedule options
+
+---
+
+## Week 16 [w/c 20/04/2026]
+
+**Focus:** Final Touches on Dissertation and Complete it + Final Touches Up On Code + Documentation
