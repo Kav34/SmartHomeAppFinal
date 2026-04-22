@@ -32,6 +32,11 @@
 
     .graph-section {
     margin-top: 1.5rem;
+    background: var(--bg-card);
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: var(--shadow)
+    
     }
 
     .graph-header {
@@ -42,18 +47,24 @@
     }
 
     .graph-title {
-        
+        font-size: 1rem;
+        color: var(--text-primary);
     }
 
     .graph-button {
-        
+        display: flex;
+        gap: 0.5rem;
     }
 
+    .btn-graph {
+        padding: 0.5rem 0.9rem;
+        font-size: 0.8rem;
+    }
 
     .graph-chart-container {
-        
+        position: relative;
+        height: 280px;
     }
-
 
   </style>
 </head>
@@ -102,7 +113,18 @@
                         <div class="timestamp" id="timestamp">07:46:18</div>
                     </div>
                 </div>
+                <div class="graph-section">
+                <div class="graph-header">
+                    <h3 class="graph-title">Temperature History</h3>
+                    <div class="graph-button">
+                        <button onclick="loadGraph(1)" id="btn1m" class="btn btn-secondary">Refresh</button>
+                    </div>
+                </div>
+                <div class="graph-chart-container">
+                    <canvas id="tempChart"></canvas>
+                </div>
             </div>
+        </div>
 
             
             <aside class="sidebar">
@@ -169,17 +191,6 @@
                     </div>
                 </div>
             </aside>
-            <div class="graph-section">
-                <div class="graph-header">
-                    <h3 class="graph-title">Temperature History</h3>
-                    <div class="graph-button">
-                        <button onclick="loadGraph(1)" id="btn1m" class="btn btn-secondary">Refresh</button>
-                    </div>
-                </div>
-                <div class="graph-chart-container">
-                    <canvas id="tempChart"></canvas>
-                </div>
-            </div>
         </div>
     </div>
 

@@ -144,36 +144,44 @@ async function loadGraph(mins = 1) {
                     datasets: [{
                         data: temps,
                         borderColor: '#3b82f6',
-                        backgroundColor: '#1b1f2f',
+                        backgroundColor: 'rgba(59, 130, 246, 0.1)',
                         borderWidth: 1,
+                        pointRadius: data.length > 50 ? 0 : 3,
+                        pointHoverRadius: 4,
                         fill: true,
+                        tension: 0.4 
                     }]
                 },
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
                     plugins: {
+                        legend: {display:false},
                         tooltip: {
-                            backgroundColor: '#1e293b', 
+                            backgroundColor: '#1e293b',
                             borderColor: '#334155',
                             borderWidth: 1,
-                            titleColor: '#cbd5e1',  //Colours should work for nowish? change later once added finished
+                            titleColor: '#cbd5e1',
                             bodyColor: '#f8fafc',
+                            callbacks: {
+                                label: context => `Temperature: ${context. parsed.y}C`
+                            }
                         }
                     },
                     scales: {
                         x: {
-                            grid: {},
+                            grid: {color: '#334155'},
                             ticks: {
-                                color: '',
-                                maxTicksLimit: 5,
+                                color: '#cbd5e1',
+                                maxTicksLimit: 8,
                                 font: {size: 11} }
                         },
                         y: {
                             grid: {color: '#334155'},
                             ticks: {
-                                color: '',
+                                color: '#3b82f6',
                                 font: {size: 11},
+                                callback: val => `${val}C`
                              }                            
                         }
                     }
