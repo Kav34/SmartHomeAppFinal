@@ -1,7 +1,7 @@
 [
   {
     "id": "1776650028.4499063",
-    "enabled": true,
+    "enabled": false,
     "when": "motion",
     "has": "detected",
     "then": "plug_on",

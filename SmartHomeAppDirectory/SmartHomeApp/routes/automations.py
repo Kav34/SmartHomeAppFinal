@@ -31,6 +31,7 @@ def get_latest_event():
 @automations_bp.route('/api/config', methods=['GET'])
 def get_config():
     config = load_config()
+    config.pop('tapo_password', None)
     return jsonify(config)
 
 @automations_bp.route('/api/config', methods=['POST'])

@@ -1,4 +1,5 @@
 """
+INTEGRTED INTO MAIN SYSTEM + Fixed as it uses incompatible library
 #import RPi.GPIO as GPIO
 import time
 import smtplib

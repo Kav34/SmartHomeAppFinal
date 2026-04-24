@@ -2,16 +2,25 @@
 import asyncio, os
 from kasa import Discover
 from dotenv import load_dotenv
+from services.config import load_config
 
 load_dotenv()
 
+#Gets plug credentials from env file which stores them for authentication of the plug - plug for development uses KLAP which requires it
 USERNAME = os.getenv("TAPO_USERNAME")
 PASSWORD = os.getenv("TAPO_PASSWORD")
 PLUG_IP = os.getenv("PLUG_IP")
 
 async def get_plug():
+    config = load_config()
+    username = config.get('tapo_username') or os.getenv("TAPO_USERNAME")
+    password = config.get('tapo_password') or os.getenv("TAPO_PASSWORD")
+    plug_ip = config.get('plug_ip') or os.getenv("PLUG_IP")
+    
+    if not all([username,password,plug_ip]):
+        raise Exception('plug credentials have not been configured')
     #connects to the plug - returns the plugs
-    dev = await Discover.discover_single(PLUG_IP, username=USERNAME, password=PASSWORD)
+    dev = await Discover.discover_single(plug_ip, username=username, password=password)
     await dev.update()
     return dev
 

@@ -8,7 +8,10 @@ def load_config():
         return {
             'user_email': '',
             'email_notifications': False,
-            'browser_notifications': True
+            'browser_notifications': True,
+            'tapo_username': '',
+            'tapo_password': '',
+            'plug_ip': ''            
         }
     return json.loads(CONFIG_FILE.read_text())
 

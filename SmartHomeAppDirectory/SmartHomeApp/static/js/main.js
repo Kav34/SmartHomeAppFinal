@@ -33,15 +33,13 @@ async function loadCameraStatus() {
 }
 loadCameraStatus();
 
-// camera functionality - buttons
-document.getElementById('captureImage').addEventListener('click', () => {
-    alert('Image Captured - Have not added yet.');
+// Info Prompts for the user
+document.getElementById('help').addEventListener('click', () => {
+    alert('Welcome to E-Home. This platform offers a live camera feed, Temperature Sensor Monitor, Plug Control and Custom Automation Rules');
 });
 
-document.getElementById('stopStream').addEventListener('click', () => {
-    if (confirm('Stop the camera stream?')) {
-        alert('Stop Camera Stream - Have not added yet.');
-    }
+document.getElementById('plugHelp').addEventListener('click', () => {
+        alert('To add a plug, you will need to first download the Tapo app and set up your plug. Once setup visit the settings in E-Home and enter the email, password and the plugs IP. This can be found in the Tapo app -> Plug -> Device Info');
 });
 
 // Fixed Plug not connecting - changed toggle from local to global due to closing stop stream.

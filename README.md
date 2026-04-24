@@ -1,4 +1,4 @@
-# Your project name here
+# E-HOME - A Smart Home App
 
 ## Information about this repository
 
