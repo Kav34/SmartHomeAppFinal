@@ -1,8 +1,7 @@
 {
-  "user_email": "",
-  "email_notifications": false,
-  "browser_notifications": true,
+  "user_email": "smartuserpi234@outlook.com",
+  "email_notifications": true,
+  "browser_notifications": false,
   "tapo_username": "smarthomepi234@gmail.com",
-  "plug_ip": "192.168.1.166",
-  "tapo_password": "Password9945?"
+  "plug_ip": "192.168.1.166"
 }

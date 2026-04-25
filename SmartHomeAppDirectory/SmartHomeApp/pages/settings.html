@@ -51,6 +51,10 @@
                     <img src="{{ url_for('static', filename='images/noti-bell.png') }}" alt="Notifications" class="nav-icon">                 
                     Notifications
                 </a>
+                <a class="settings-nav-link" href="#tapo-plug">
+                    <img src="{{ url_for('static', filename='images/plug1.png') }}" alt="Tapo-Plug" class="nav-icon">
+                    Plug
+                </a>
             </aside>
 
             <div class="settings-content">
@@ -72,13 +76,13 @@
                             <span class="toggle-slider"></span>
                         </label>
                     </div>
-              <!--    <div class="info-item">
+                  <div class="info-item">
                         <span class="info-label">Browser Notifications</span>
                         <label class="toggle">
                             <input type="checkbox" id="browser_notifications">
                             <span class="toggle-slider"></span>
                         </label>
-                    </div> -->
+                    </div> 
                 </div> 
 
 
@@ -88,7 +92,27 @@
                     <label for="user_email">Notification Email Address</label>
                     <input id="user_email" type="email" class="settings-input" placeholder="user@mail.com">
                 </div>
-            </div>            
+            </div>
+            
+            <div class="settings-card" id="tapo-plug">
+                <div class="settings-card-header">
+                    <div>
+                        <h2>Tapo Plug</h2>
+                    </div>
+                </div>
+                <div class="settings-input-group">
+                    <label for="tapo_username">Tapo Account Email</label>
+                    <input id="tapo_username" type="email" class="settings-input" placeholder="tapoapp@email.com">
+                </div>
+                <div class="settings-input-group">
+                    <label for="tapo_password">Tapo Password</label>
+                    <input id="tapo_password" type="password" class="settings-input" placeholder="Tapo App Password">
+                </div>
+                <div class="settings-input-group">
+                    <label for="plug_ip">Plug IP Address</label>
+                    <input id="plug_ip" type="text" class="settings-input" placeholder="192.***.*.*">
+                </div>
+            </div>
 
             <div class="settings-footer">
                 <button class="btn btn-primary" onclick="saveSettings()">Save Settings</button>
