@@ -174,6 +174,7 @@
             <div class="builder-card">
             <h3 style="font-size: 1rem; color: var(--text-secondary);">New Automation</h3>
 
+            <!--Drop Down menu for automation triggers-->
             <div class="builder-row">
                 <span class="builder-label">WHEN</span>
                 <select class="builder-select" id="whenSelect" onchange="updateHasOptions()">
@@ -183,6 +184,7 @@
                 </select>
             </div>
 
+            <!--Drop Down menu for automation conditions-->
             <div class="builder-row">
                 <span class="builder-label">HAS</span>
                 <div class="has-row" id="hasRow">
@@ -190,6 +192,7 @@
           </div>      
 
             
+          <!--Drop Down menu for automation actions-->
             <div class="builder-row">
                 <span class="builder-label">THEN</span>
                  <select class="builder-select" id="thenSelect">
@@ -201,7 +204,7 @@
             <button class="btn btn-primary" style="width: fit-content;" onclick="addAutomation()" >+ Add Automation</button>
         </div>
 
-        <!--drop down list of options -- Add more comments LATER + fix indentation!!!!!!!!-->
+        <!--drop down list of options ^-^-->
         <div class="automations-list" id="automationsList">
             <div class="empty-state">Loading Automations...</div>
         </div>
@@ -209,10 +212,12 @@
 </div>
 
 <script>
+    //Updates the 'has' condition input UI based on the selected 'when' trigger
     function updateHasOptions() {
-        const when = document.getElementById('whenSelect').value;
+        const when = document.getElementById('whenSelect').value; //gets selected trigger type
         const hasRow = document.getElementById('hasRow');
 
+        //If trigger = temp then show operator with a number input
         if (when === 'temp') {
             hasRow.innerHTML = `
                 <select class="builder-select" id="tempOp">
@@ -234,6 +239,11 @@
         `}
     }
 
+
+    //^^ Otherwise if trigger = motion then show motion detected condition OR trigger = schedule show time input
+
+    //gets the has condition value based on the trigger vv
+
     function getHasValue() {
             const when = document.getElementById('whenSelect').value;
             if (when === 'temp') {
@@ -247,6 +257,7 @@
             }
         }
 
+        //creates a new automation rule and sends it to the backend route
     async function addAutomation() {
         const when = document.getElementById('whenSelect').value;
         const has = getHasValue();
@@ -288,11 +299,13 @@
         loadAutomations();
     }
 
+    // fetches all automations from backend and displays them in the UI
     async function loadAutomations() {
         const res = await fetch('/api/automations');
         const automations = await res.json();
         const list = document.getElementById('automationsList');
 
+        // if empty state
         if (automations.length === 0) {
             list.innerHTML = '<div class="empty-state">No automations yet. Add one above!</div>';
             return;
@@ -313,7 +326,7 @@
     }
 
     updateHasOptions();
-    loadAutomations();
+    loadAutomations(); //loads existing automations
 </script>
 
 </body>
