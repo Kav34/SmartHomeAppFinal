@@ -42,7 +42,7 @@ def send_notification_email(to_mail, message):
         msg = MIMEMultipart()
         msg['From'] = from_mail
         msg['To'] = to_mail
-        msg['Subject'] = 'E-Home ALERT! MOTION DETECTED!'        
+        msg['Subject'] = 'E-Home: Motion Has Been Detected'        
         msg.attach(MIMEText(f"{message}\n\nMotion Picture attached", 'plain'))
         
         frame_bytes = capture_frame()
