@@ -48,7 +48,7 @@ def send_notification_email(to_mail, message):
         frame_bytes = capture_frame()
         if frame_bytes:
             image = MIMEImage(frame_bytes, name='picture.jpg')
-            image.add_header('Content-Disposition', 'attachment', filename='picture.jpg')
+            image.add_header('Content-Disposition', 'attachment', filename='motion.jpg')
             msg.attach(image)
         
         server = smtplib.SMTP_SSL('smtp.gmail.com', 465)
@@ -127,16 +127,11 @@ def toggle_automation(automation_id):
 
 
 def run_automations():
-    print("APP -------------startrun_automations_automation_engine()tttttttttttttttttttt")
+    print("APP -------------startrun_automations_automation_engine()")
     pir = MotionSensor(21)
     schedule_executed_today = set()
-    """GPIO.setwarnings(False)
-    GPIO.setmode(GPIO.BCM)
-    PIR_PIN = 21
-    GPIO.setup(PIR_PIN, GPIO.IN) """
     print("[AUTOMATION STARTED]")
-   # GPIO.add_event_detect(PIR_PIN, GPIO.RISING, callback=MOTION)
-   
+      
     while True:
         try:
             now = datetime.now()

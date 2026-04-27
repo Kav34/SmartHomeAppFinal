@@ -19,10 +19,12 @@ def save_temp_log(log):
     
 def log_temperature(temp):
     log = load_temp_log()
-    log.append({'temp': temp, 'timestamp': time.time()}) #only stores temp as humidity val doesnt rlly change much
+    if log and time.time() - log[-1]['timestamp'] < 15: #15 second cooldown log
+        return
+    log.append({'temp': temp, 'timestamp': time.time()}) 
     save_temp_log(log[-290:]) #stores the last 290 readings from the DHT Sensor
     
 def get_recent_log(mins=1):
     log = load_temp_log()
-    cutoff = time.time() - (mins * 3600) # CHECK NUMBER AND CHANGE VARIABLE NUMBer fix 
+    cutoff = time.time() - (mins * 3600) 
     return [entry for entry in log if entry['timestamp'] >= cutoff]

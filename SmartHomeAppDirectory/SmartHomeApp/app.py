@@ -14,7 +14,7 @@ from services.automations import start_automation_engine
 
 # creates webpage
 app = Flask(__name__, template_folder='pages')
-print("MAIN -------------start_automation_engine()xxxxxxxxxxxxxxxxxxxxxxx")
+print("-------------start_automation_engine()xxx")
 start_automation_engine()
 
 app.register_blueprint(devices_bp)
@@ -22,7 +22,7 @@ app.register_blueprint(automations_bp)
 
 
         
-# default route to index page / dashboard (temp until login page complete)
+# default route to dashboard 
 @app.route('/')
 def index():
     return render_template('index.html')

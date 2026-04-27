@@ -113,7 +113,7 @@ async function updateDHT() {
 async function loadGraph(mins = 1) {
     currentMins = mins;
 
-    ['1'].forEach(h => {
+    ['15'].forEach(h => {
         const btn = document.getElementById(`btn${h}h`);
     });
 
@@ -196,7 +196,7 @@ async function loadGraph(mins = 1) {
   
 }
 
-loadGraph(1);
+loadGraph(15);
 setInterval(() => loadGraph(currentMins), 15000); //updates the graph every 15 secondss
 updateDHT();
 setInterval(updateDHT, 5000); // updates ever 5 seconds
