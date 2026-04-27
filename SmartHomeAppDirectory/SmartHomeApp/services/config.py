@@ -1,3 +1,4 @@
+#config.json file structure
 import json
 from pathlib import Path
 

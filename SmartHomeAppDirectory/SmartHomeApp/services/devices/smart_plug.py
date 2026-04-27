@@ -13,7 +13,7 @@ PLUG_IP = os.getenv("PLUG_IP")
 
 async def get_plug():
     config = load_config()
-    username = config.get('tapo_username') or os.getenv("TAPO_USERNAME")
+    username = config.get('tapo_username') or os.getenv("TAPO_USERNAME")#loads config.json to get the username or if empty default to .env 
     password = config.get('tapo_password') or os.getenv("TAPO_PASSWORD")
     plug_ip = config.get('plug_ip') or os.getenv("PLUG_IP")
     

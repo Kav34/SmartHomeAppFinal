@@ -1,3 +1,4 @@
+#BLUEPRINT FOLDER FOR AUTOMATION ROUTES
 from flask import Blueprint, jsonify, request
 from services.automations import load_automations, create_automations, delete_automation, toggle_automation, latest_event
 from services.config import load_config, save_config

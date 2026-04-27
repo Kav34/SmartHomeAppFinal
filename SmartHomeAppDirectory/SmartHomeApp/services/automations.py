@@ -34,12 +34,12 @@ def send_event(event_type, message):
     
 
 
-def send_notification_email(to_mail, message):
+def send_notification_email(to_mail, message):#email function for motion detected
     try:
         from_mail = 'smarthomepi234@gmail.com'
         email_pass = 'befh hpzl tfwk yasb'
         
-        msg = MIMEMultipart()
+        msg = MIMEMultipart()#to send multiple things in an email
         msg['From'] = from_mail
         msg['To'] = to_mail
         msg['Subject'] = 'E-Home: Motion Has Been Detected'        
@@ -92,7 +92,7 @@ def save_automations(automations):
     
 
 
-#@app.route('/api/automations', methods=['POST'])
+#@app.route('/api/automations', methods=['POST']) automation.json setup
 def create_automations(data):
     data = request.get_json()
     automations = load_automations()
@@ -145,7 +145,7 @@ def run_automations():
 
                 triggered = False
 
-                if auto['when'] == 'temp':
+                if auto['when'] == 'temp':#gets operator and numeric value for temperature
                     try:
                         temp = DHT_SENSOR.temperature
                         op, val = auto['has'][0], float(auto['has'][1:])
@@ -158,7 +158,7 @@ def run_automations():
                         continue
           
                 elif auto['when'] == 'motion':
-                    triggered = pir.motion_detected
+                    triggered = pir.motion_detected#if motion is detected trigger and send an event for email
                     if triggered:
                         send_event('motion', 'Motion Has Been Detected.')
                     print(f"[Automation] Motion pin state: {triggered}")
