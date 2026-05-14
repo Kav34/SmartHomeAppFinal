@@ -28,33 +28,33 @@
 - A manual login is being used for now to test the code and get the main part working.
 - Added emails that send and recieve emails that motion has been detected.
 - This only worked when i ran the code in the terminal, so i created a service which allows the program to run when the pi is rebooted. 
-- This allows the program to send emails without having me run the program everytime.
-- However, i need to finish off the web and also implement a timer so that the users inbox doesnt get filled with emails.
+- This allows the program to send emails without having me run the program every time.
+- However, i need to finish off the web and implement a timer so that the users inbox doesn't get filled with emails.
 
 ---
 
 ## Week 4 [w/c 26/01/2026]
 
-**Focus:** Web Interface Development and E-Mail Notificaton Timer
+**Focus:** Web Interface Development and E-Mail Notification Timer
 
 - Still developing the webpage to display the camera feed and also fixing issues with kasa plug connectivity
-- I managed to implement a timer into my sensor code so that it doesnt spam the users inbox with emails
-- Was very ill this week so not much completed as i wanted so running a tiny bit behind but i managed to develop the webpage and finish the camera feature when motion is detected.
-- However i still need to work on the way the camera captures when motion is detected as its not 100% the right way so will fix more next week.
+- I managed to implement a timer into my sensor code so that it doesn't spam the users inbox with emails
+- Was very ill this week so not much completed as I wanted so running a tiny bit behind but I managed to develop the webpage and finish the camera feature when motion is detected.
+- However I still need to work on the way the camera captures when motion is detected as its not 100% the right way so will fix more next week.
 - Next week i will also focus on the read me and clean up the project log to log my activity much better.
 
 ---
 
 ## Week 5 [w/c 02/02/2026]
 
-**Focus:** Demo Preperation and Issue Tracking
+**Focus:** Demo Preparation and Issue Tracking
 
-- Im still very ill this week which meant i couldnt do as much as i wanted before the demo.
+- Im still very ill this week which meant i couldn't do as much as i wanted before the demo.
 - Developing this i sometimes got stuck on what features to add and what to focus on and get stuck on developing features.
 - This meant i wasted time so i decided to break down my problem into smaller problems / issues.
 - As seen on the gitlab issue board i moved some issues which ive started and working on to their respective tabs while other final features are in the open. Some of the features are meant to be shown in the demo while others are meant for later once my system is at a stable point.
 - Finishing up on developing a the webapp with a Clean Smart hope app ui and some api calls that i will finish off after the demo.
-- For the demo i wanted to showcase just the basic features - Gain feedback and hopfully finish off and cleanup after.
+- For the demo i wanted to showcase just the basic features - Gain feedback and hopefully finish off and cleanup after.
 
 ---
 
@@ -104,20 +104,20 @@
 
 **Focus:** Tapo Smart plug endpoint development
 
-- Im falling a bit behind compared to my plan schedule mentioned in my report, however i now an confindent ill be able to catchup and complete majority of the features by this week or next week.
+- My progress is falling a bit behind the planned schedule but im sure that the majority of the features will be developed within the following weeks.
 - I also want to meet with my supervisor to discuss dissertations and showcase majority of the features of my project and recieve feedback. This will happen next week.
 - Ive done some work this week to catchup, Setting up my plug and creating endpoints to get the status, turn on and off the plug.
-- HOWEVER, it was working on sunday and then the plug got a firmware update which made the plug unable to be controlled via the python-kasa library, meaning my app no longer works with the plug.
-- I was lucky by being at home and my dad had a spare plug that was the same and it had older firmware, which worked.
-- This is a major issue as if the plug randomly updates, my app will stop working out of my control so this will be in discussion.
 
+- **Issue:** However, following a firmware update applied to the plug on sunday, the python-kasa library was not compatible meaning that the smart plug control no longer works. This issue was solved by getting an identical plug with older firmware.
+
+- **Risk:** This is a major issue as an automatic firmware update could happen and the issue may come back. This will be documented as a known limitation in my dissertation.
 ---
 
 ## Week 11 [w/c 16/03/2026]
 
 **Focus:** Tapo plug web integration and Planning for DHT11 Sensor
 
-- This weekend i was back home, so connecting to my network was a lot easier than my accomodations wifi which led me to find solutions that i will need to use for my viva.
+- This weekend i was back home, so connecting to my network was a lot easier than my accommodations wifi which led me to find solutions that i will need to use for my viva.
 - I looked at mobile hotspots, laptop hotspots, etc., but im currently developing on my normal wifi and ill showcase on my hotspot most likely due to issues with my laptop hotspot and connecting the kasa plug.
 - Im also integrating the kasa plug feature into my webpage by assigning the endpoints to buttons and allowing the user to control the plug
 - I also plan on adding a feature that allows multiple plugs to be connected, and if possible allow the user to discover plugs and choose the plugs.
@@ -150,7 +150,7 @@
 
 **Focus:** Dashboard UI update and DHT11 backend integration
 
-- Finish updating UI for DHT11 sensor to display as a infomation box on the dashboard
+- Finish updating UI for DHT11 sensor to display as a information box on the dashboard
 - Added Flask backend for DHT11 sensor to read and display the data to the frontend via routes and logic
 - Did Not update so added JavaScript to allow the frontend webpage to update the DHT11 Sensor values every 5 seconds with a timer of last update
 - Fixed and Updated Dashboard NavBar with routes and matching UI
@@ -180,3 +180,22 @@
 ## Week 16 [w/c 20/04/2026]
 
 **Focus:** Final Touches on Dissertation and Complete it + Final Touches Up On Code + Documentation
+
+- Set up and had a meeting with my supervisor to discuss my dissertation and an final overlook of my system
+- Gave me some advice that I used to update my dissertation and system such as headings.
+- Conducted and Finished Non-/Functional and Integration Testing of the system this week and displayed test results in the dissertation appendix
+
+## Week 17 [w/c 27/04/2026]
+
+**Focus:** Submission of Software System and Dissertation
+
+- Submitted Dissertation to Blackboard
+- Updated GitLab with necessary updates such as comments and updated Readme.md
+
+
+## Week 19 [w/c 11/05/2026]
+
+**Focus:** Presentation review and preparation for the final viva
+
+- Set up and had a meeting with my supervisor to discuss my presentation and more information about the viva
+- Practiced the overall flow of the viva and prepared myself for questions.
